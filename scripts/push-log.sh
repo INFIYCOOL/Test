@@ -3,12 +3,14 @@
 set -euo pipefail
 branch=$1
 shift
+# the logs repository must use the same hash format as this one
+format=$(git rev-parse --show-object-format)
 dir=$(mktemp -d)
 for f in "$@"; do
   [ -f "$f" ] && tail -c 300000 "$f" > "$dir/$(basename "$f")"
 done
 cd "$dir"
-git init -q
+git init -q --object-format="$format"
 git checkout -qb "$branch"
 echo "run $GITHUB_RUN_NUMBER, commit $GITHUB_SHA, status $JOB_STATUS" > status.txt
 git add -A
