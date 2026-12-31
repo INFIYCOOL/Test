@@ -1,0 +1,80 @@
+name: opencl
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/opencl.yml
+      - scripts/get-source.sh
+      - scripts/merge.py
+      - scripts/resolve.py
+      - scripts/cross.sh
+      - scripts/build-opencl.sh
+      - scripts/build-extras.sh
+      - scripts/compat/**
+      - scripts/fetch-termux.py
+      - scripts/llvm-config.py
+      - scripts/patch-opencl.py
+      - scripts/package-opencl.py
+      - scripts/hosttools/**
+      - ksu/opencl/**
+      - ksu/vulkan/post-fs-data.sh
+      - ksu/vulkan/service.sh
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: opencl
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - name: Tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq glslang-tools flex bison pkg-config cmake \
+            clang-18 libclang-18-dev llvm-spirv-18
+          python3 -m venv "$HOME/venv"
+          "$HOME/venv/bin/pip" install -q meson==1.13.1 ninja mako pyyaml packaging
+          echo "$HOME/venv/bin" >> "$GITHUB_PATH"
+          rustup toolchain install stable --profile minimal -t aarch64-linux-android
+          rustup default stable
+          cargo install --locked bindgen-cli --version 0.72.1
+          cargo install --locked cbindgen --version 0.29.4
+          curl -fsSL -o ndk.zip https://dl.google.com/android/repository/android-ndk-r29-linux.zip
+          unzip -q ndk.zip -d "$HOME" && rm ndk.zip
+      - name: Source
+        run: |
+          set -o pipefail
+          bash scripts/get-source.sh "$RUNNER_TEMP/mesa" 2>&1 | tee build.log
+          python3 scripts/fetch-termux.py "$RUNNER_TEMP/termux" 2>&1 | tee -a build.log
+      - name: Build
+        env:
+          LIBCLANG_PATH: /usr/lib/llvm-18/lib
+          CLANG: clang-18
+          LLVM_SPIRV: llvm-spirv-18
+        run: |
+          set -o pipefail
+          bash scripts/build-opencl.sh "$RUNNER_TEMP/mesa" "$HOME/android-ndk-r29" \
+            "$RUNNER_TEMP/termux" "$RUNNER_TEMP/out" 2>&1 | tee -a build.log
+      - name: Package
+        run: |
+          python3 scripts/package-opencl.py "$RUNNER_TEMP/out/lib" \
+            "$HOME/android-ndk-r29/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-readelf" \
+            dist "$GITHUB_RUN_NUMBER"
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          (cd dist && sha256sum *.zip | tee SHA256SUMS)
+          gh release create "opencl-$GITHUB_RUN_NUMBER" dist/* --target "$GITHUB_SHA" \
+            --title "OpenCL (rusticl 26.3.3) for Adreno 509 (build $GITHUB_RUN_NUMBER)" \
+            --notes "KernelSU module for whyred and tulip, trial mode. Untested builds: try it before relying on it."
+      - name: Log
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          JOB_STATUS: ${{ job.status }}
+        run: bash scripts/push-log.sh logs-opencl build.log "$RUNNER_TEMP/out/build/meson-logs/meson-log.txt"

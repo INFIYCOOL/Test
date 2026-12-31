@@ -1,0 +1,6 @@
+id=opencl_a509_whyred
+name=Mesa OpenCL for Adreno 509 (RN5 Pro and RN6 Pro, trial mode)
+version=26.3.3-cl-@CODE@
+versionCode=@CODE@
+author=Mesa rusticl, a5xx work by firebird11, Khronos OpenCL loader
+description=Mesa OpenCL for 64-bit apps. Vulkan and OpenGL untouched. On for one boot; turn back on to keep it.

@@ -1,0 +1,4 @@
+#!/bin/sh
+# Only drivers other than freedreno run vtn_bindgen2; Meson just wants to find it.
+echo "vtn_bindgen2 stand-in: not implemented" >&2
+exit 1

@@ -1,0 +1,58 @@
+name: vulkan
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/vulkan.yml
+      - scripts/get-source.sh
+      - scripts/merge.py
+      - scripts/resolve.py
+      - scripts/cross.sh
+      - scripts/build-vulkan.sh
+      - scripts/package-vulkan.py
+      - ksu/vulkan/**
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: vulkan
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - name: Tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq glslang-tools flex bison
+          python3 -m venv "$HOME/venv"
+          "$HOME/venv/bin/pip" install -q meson==1.9.2 ninja mako pyyaml packaging
+          echo "$HOME/venv/bin" >> "$GITHUB_PATH"
+          curl -fsSL -o ndk.zip https://dl.google.com/android/repository/android-ndk-r29-linux.zip
+          unzip -q ndk.zip -d "$HOME" && rm ndk.zip
+      - name: Source
+        run: |
+          set -o pipefail
+          bash scripts/get-source.sh "$RUNNER_TEMP/mesa" 2>&1 | tee build.log
+      - name: Build
+        run: |
+          set -o pipefail
+          bash scripts/build-vulkan.sh "$RUNNER_TEMP/mesa" "$HOME/android-ndk-r29" "$RUNNER_TEMP/out" 2>&1 | tee -a build.log
+      - name: Package
+        run: python3 scripts/package-vulkan.py "$RUNNER_TEMP/out/libvulkan_freedreno.so" dist "$GITHUB_RUN_NUMBER"
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          (cd dist && sha256sum *.zip | tee SHA256SUMS)
+          gh release create "vulkan-$GITHUB_RUN_NUMBER" dist/* --target "$GITHUB_SHA" \
+            --title "Turnip 26.3.3 for Adreno 509 (build $GITHUB_RUN_NUMBER)" \
+            --notes "Vulkan driver for whyred and tulip: one zip for the Lemon emulator, one KernelSU module (trial mode)."
+      - name: Log
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          JOB_STATUS: ${{ job.status }}
+        run: bash scripts/push-log.sh logs-vulkan build.log "$RUNNER_TEMP/out/build/meson-logs/meson-log.txt"

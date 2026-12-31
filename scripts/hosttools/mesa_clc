@@ -1,0 +1,48 @@
+#!/usr/bin/env python3
+"""Build-machine stand-in for mesa_clc, used with -Dmesa-clc=system.
+
+The only OpenCL C a freedreno-only rusticl build compiles is its small set of
+built-in clear kernels, so a plain clang + llvm-spirv pipeline is enough and
+avoids a native Mesa build. Set CLANG and LLVM_SPIRV to pick the tools.
+"""
+import os, subprocess, sys, tempfile
+
+clang = os.environ.get("CLANG", "clang")
+llvm_spirv = os.environ.get("LLVM_SPIRV", "llvm-spirv")
+
+argv = sys.argv[1:]
+extra = []
+if "--" in argv:
+    i = argv.index("--")
+    argv, extra = argv[:i], argv[i + 1:]
+
+out = depfile = None
+bits = 64
+sources = []
+it = iter(argv)
+for a in it:
+    if a == "-o":
+        out = next(it)
+    elif a == "--depfile":
+        depfile = next(it)
+    elif a == "--32bit":
+        bits = 32
+    elif a.startswith("-"):
+        sys.exit("mesa_clc stand-in: unknown option " + a)
+    else:
+        sources.append(a)
+
+if not out or len(sources) != 1:
+    sys.exit("mesa_clc stand-in: need -o and exactly one source file")
+
+target = "spirv64-unknown-unknown" if bits == 64 else "spirv32-unknown-unknown"
+with tempfile.TemporaryDirectory() as tmp:
+    bc = os.path.join(tmp, "k.bc")
+    subprocess.check_call([clang, "-target", target, "-x", "cl",
+                           "-Xclang", "-finclude-default-header", "-O2",
+                           "-emit-llvm", "-c", sources[0], "-o", bc] + extra)
+    subprocess.check_call([llvm_spirv, bc, "-o", out])
+
+if depfile:
+    with open(depfile, "w") as f:
+        f.write("%s: %s\n" % (out, os.path.abspath(sources[0])))
