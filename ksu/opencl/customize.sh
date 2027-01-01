@@ -30,5 +30,6 @@ set_perm_recursive "$MODPATH" 0 0 0755 0644
   done ) || abort "! Could not set SELinux labels"
 
 ui_print "- OpenCL for 64-bit apps becomes Mesa 26.3.3. 32-bit stays stock."
+ui_print "- After reboot, check it: su -c sh /data/adb/modules/opencl_a509_whyred/test.sh"
 ui_print "- UNTESTED on a phone. Camera features that use OpenCL may misbehave."
 ui_print "- TRIAL MODE: on for the next boot only. Turn it on again to keep it."

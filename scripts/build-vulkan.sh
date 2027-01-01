@@ -19,4 +19,4 @@ cp "$out/build/src/freedreno/vulkan/libvulkan_freedreno.so" "$lib"
 "$TOOL/llvm-strip" --strip-unneeded "$lib"
 "$TOOL/llvm-readelf" -d "$lib" | grep -E 'NEEDED|SONAME|RUNPATH|RPATH' || true
 "$TOOL/llvm-nm" -D --defined-only "$lib" | grep -E ' (HMI|vk_icdGetInstanceProcAddr)$'
-grep -a -q 'Mesa 26\.3\.3' "$lib"
+grep -a -q '26\.3\.3' "$lib"

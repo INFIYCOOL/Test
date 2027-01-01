@@ -17,6 +17,7 @@ on:
       - scripts/package-opencl.py
       - scripts/hosttools/**
       - ksu/opencl/**
+      - test/**
       - ksu/vulkan/post-fs-data.sh
       - ksu/vulkan/service.sh
   workflow_dispatch:

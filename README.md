@@ -27,3 +27,15 @@ boot never completes, it switches itself off and reboots.
   needs. Code that expects wide sub-groups runs, but gains no speed from them.
 - The fork reports OpenCL 2.0 on Android to imitate the vendor driver. The
   module turns that off with `debug.mesa.rusticl.qcom.identity=false`.
+- a5xx needs three driver changes in `scripts/patch-opencl.py` to work at all:
+  it refused compute-only contexts (the platform showed up with no device), it
+  crashed on an unbound global buffer slot, and it had no global atomics (also
+  used by `printf`). Atomics go through a buffer window in SSBO slot 23 that
+  covers the 4 GiB region of the first global buffer.
+
+## Checking a phone
+
+    su -c sh /data/adb/modules/opencl_a509_whyred/test.sh
+
+runs `test/cltest.c` one case per process and saves the results to
+`Download/opencl_test.txt`.

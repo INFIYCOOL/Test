@@ -156,4 +156,116 @@ edit(IR3, '''      OPT(s, nir_lower_subgroups, &options);
       }
 ''')
 
+# a5xx has atomics only on bound buffers ("atomic.s"), none on raw addresses.
+# OpenCL global atomics (and printf) need them, so route them through a window
+# buffer in the last slot, whose base is the 4 GiB region holding the global
+# buffers: the byte offset is then just the low half of the pointer.
+NIR = 'src/freedreno/ir3/ir3_nir.c'
+ANCHOR = 'void\nir3_nir_lower_variant('
+edit(NIR, ANCHOR, '''static bool
+lower_global_atomic_to_window(nir_builder *b, nir_intrinsic_instr *intr,
+                              void *data)
+{
+   bool swap = intr->intrinsic == nir_intrinsic_global_atomic_swap;
+   if (intr->intrinsic != nir_intrinsic_global_atomic && !swap)
+      return false;
+
+   b->cursor = nir_before_instr(&intr->instr);
+   nir_def *slot = nir_imm_int(b, IR3_A5XX_GLOBAL_WINDOW_SLOT);
+   nir_def *offset = nir_unpack_64_2x32_split_x(b, intr->src[0].ssa);
+   nir_atomic_op op = nir_intrinsic_atomic_op(intr);
+   nir_def *res =
+      swap ? nir_ssbo_atomic_swap(b, 32, slot, offset, intr->src[1].ssa,
+                                  intr->src[2].ssa, .atomic_op = op)
+           : nir_ssbo_atomic(b, 32, slot, offset, intr->src[1].ssa,
+                             .atomic_op = op);
+   nir_def_replace(&intr->def, res);
+   return true;
+}
+
+''' + ANCHOR)
+
+# late, so that no pass still expects the slot to be counted in num_ssbos
+edit(NIR, '''   progress |= OPT(s, ir3_nir_lower_io_offsets, so->compiler);
+''', '''   if (so->compiler->gen == 5 && s->info.stage == MESA_SHADER_KERNEL) {
+      progress |= OPT(s, nir_shader_intrinsics_pass, lower_global_atomic_to_window,
+                      nir_metadata_control_flow, NULL);
+   }
+
+   progress |= OPT(s, ir3_nir_lower_io_offsets, so->compiler);
+''')
+
+edit('src/freedreno/ir3/ir3_shader.h', '#define IR3_MAX_SHADER_BUFFERS  32\n',
+     '#define IR3_MAX_SHADER_BUFFERS  32\n'
+     '#define IR3_A5XX_GLOBAL_WINDOW_SLOT 23\n')
+
+FD5 = 'src/gallium/drivers/freedreno/a5xx/fd5_compute.c'
+# unbound slots are left as NULL entries, which crashed the second kernel run
+edit(FD5, '''   util_dynarray_foreach (&ctx->global_bindings, struct pipe_resource *, res)
+      nglobal++;
+''', '''   uint32_t window_hi = 0;
+   util_dynarray_foreach (&ctx->global_bindings, struct pipe_resource *, res) {
+      if (!*res)
+         continue;
+      if (!nglobal++)
+         window_hi = fd_bo_get_iova(fd_resource(*res)->bo) >> 32;
+   }
+''')
+edit(FD5, '''      util_dynarray_foreach (&ctx->global_bindings, struct pipe_resource *, res)
+         OUT_RELOC(ring, fd_resource(*res)->bo, 0, 0, 0);
+   }
+''', '''      util_dynarray_foreach (&ctx->global_bindings, struct pipe_resource *, res) {
+         if (*res)
+            OUT_RELOC(ring, fd_resource(*res)->bo, 0, 0, 0);
+      }
+   }
+
+   /* see lower_global_atomic_to_window() in ir3_nir.c */
+   if (v->has_ssbo && nglobal > 0 && v->type == MESA_SHADER_KERNEL)
+      emit_global_window(ring, window_hi);
+''')
+edit(FD5, '''static void
+fd5_launch_grid(''', '''static void
+emit_global_window(struct fd_ringbuffer *ring, uint32_t base_hi)
+{
+   const uint32_t size = 0xfffffffc; /* bytes */
+
+   for (unsigned type = 0; type < 2; type++) {
+      OUT_PKT7(ring, CP_LOAD_STATE4, 3 + 2);
+      OUT_RING(ring, CP_LOAD_STATE4_0_DST_OFF(IR3_A5XX_GLOBAL_WINDOW_SLOT) |
+                        CP_LOAD_STATE4_0_STATE_SRC(SS4_DIRECT) |
+                        CP_LOAD_STATE4_0_STATE_BLOCK(SB4_CS_SSBO) |
+                        CP_LOAD_STATE4_0_NUM_UNIT(1));
+      OUT_RING(ring, CP_LOAD_STATE4_1_STATE_TYPE(type ? ST4_UBO : ST4_CONSTANTS) |
+                        CP_LOAD_STATE4_1_EXT_SRC_ADDR(0));
+      OUT_RING(ring, CP_LOAD_STATE4_2_EXT_SRC_ADDR_HI(0));
+      if (!type) {
+         OUT_RING(ring, A5XX_SSBO_1_0_WIDTH(size & MASK(16)));
+         OUT_RING(ring, A5XX_SSBO_1_1_HEIGHT(size >> 16));
+      } else {
+         OUT_RING(ring, 0);       /* base address, low */
+         OUT_RING(ring, base_hi); /* base address, high */
+      }
+   }
+}
+
+static void
+fd5_launch_grid(''')
+
+# keep the window slot out of reach of images
+edit('src/gallium/drivers/freedreno/freedreno_screen.c',
+     '''            caps->max_shader_buffers =
+            caps->max_shader_images = 24;
+''', '''            caps->max_shader_buffers =
+            caps->max_shader_images = 24;
+            if (is_a5xx(screen) && i == MESA_SHADER_COMPUTE)
+               caps->max_shader_images = IR3_A5XX_GLOBAL_WINDOW_SLOT;
+''')
+
+# rusticl only makes compute-only contexts; a5xx refused them, so no device
+edit('src/gallium/drivers/freedreno/a5xx/fd5_context.c', '''   if (flags & PIPE_CONTEXT_COMPUTE_ONLY)
+      return NULL;
+
+''', '')
+
 print('OpenCL patches applied')

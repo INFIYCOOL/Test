@@ -17,7 +17,7 @@ rust = ['rustc', '--target', 'aarch64-linux-android', '-C', 'linker=$TOOL/aarch6
 
 [properties]
 pkg_config_libdir = ['$termux/pkgconfig']
-bindgen_clang_arguments = ['--target=aarch64-linux-android34', '--sysroot=$TOOL/../sysroot', '-isystem', '$("$TOOL/clang" -print-resource-dir)/include']
+bindgen_clang_arguments = ['--target=aarch64-linux-android34', '--sysroot=$TOOL/../sysroot', '-resource-dir', '$("$TOOL/clang" -print-resource-dir)']
 EOF
 
 # bindgen needs a libclang for this machine; the NDK's is built against musl
@@ -62,7 +62,13 @@ cmake -S "$out/loader" -B "$out/loader/build" -G Ninja \
   -DOPENCL_ICD_LOADER_HEADERS_DIR="$out/headers" -DBUILD_TESTING=OFF
 ninja -C "$out/loader/build"
 
+# on-device self-test, shipped in the module
+"$TOOL/aarch64-linux-android34-clang" -O2 -Wall -I "$out/headers" "$here/../test/cltest.c" \
+  -L "$out/loader/build" -lOpenCL -lm -o "$out/cltest"
+"$TOOL/llvm-strip" "$out/cltest"
+
 mkdir -p "$out/lib"
+cp "$out/cltest" "$out/lib/cltest"
 cp -L "$out/build/src/gallium/targets/rusticl/libRusticlOpenCL.so" "$out/lib/libRusticlOpenCL.so"
 cp "$out/build/src/compiler/clc/libclc_llvm.so" "$out/lib/libclc_llvm.so"
 cp -L "$out/loader/build/libOpenCL.so" "$out/lib/libOpenCL.so"

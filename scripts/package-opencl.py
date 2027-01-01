@@ -35,5 +35,7 @@ with zipfile.ZipFile(out / f'Mesa_26.3.3_OpenCL_a509_whyred_tulip_KSU_trial_b{ru
     # the trial-mode boot scripts are the same for both modules
     for name in ('post-fs-data.sh', 'service.sh'):
         add(z, name, (ksu / 'vulkan' / name).read_bytes())
+    add(z, 'test.sh', (ksu / 'opencl/test.sh').read_bytes())
+    add(z, 'cltest', (libdir / 'cltest').read_bytes())
     for lib in LIBS:
         add(z, f'system/vendor/lib64/{lib}', (libdir / lib).read_bytes())
