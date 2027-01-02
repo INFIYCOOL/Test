@@ -11,6 +11,7 @@ on:
       - scripts/build-vulkan.sh
       - scripts/package-vulkan.py
       - patches/mesa-26.3.4-fixes.patch
+      - patches/vulkan-a5xx-clear.patch
       - ksu/vulkan/**
   workflow_dispatch:
 permissions:

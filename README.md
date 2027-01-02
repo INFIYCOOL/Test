@@ -42,6 +42,7 @@ boot never completes, it switches itself off and reboots.
 |---|---|---|
 | `patches/mesa-26.3.4-fixes.patch` | both | NIR and SPIR-V fixes queued for 26.3.4 |
 | `patches/opencl-a5xx-upstream.patch` | OpenCL | upstream a5xx work not in 26.3 |
+| `patches/vulkan-a5xx-clear.patch` | Vulkan | `vkCmdClearAttachments` in layered and multiview passes, and during transform feedback |
 
 ## Installing
 

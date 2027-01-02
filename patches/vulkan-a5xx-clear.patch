@@ -1,0 +1,111 @@
+diff --git a/src/freedreno/vulkan/tu5_clear_blit.cc b/src/freedreno/vulkan/tu5_clear_blit.cc
+index 9f2c1540..7f38429e 100644
+--- a/src/freedreno/vulkan/tu5_clear_blit.cc
++++ b/src/freedreno/vulkan/tu5_clear_blit.cc
+@@ -753,6 +753,30 @@ tu5_r3d_clear_rects(struct tu_cmd_buffer *cmd,
+    }
+ }
+ 
++/* a5xx gets no layer from the vertex stages, so a clear draw lands in the
++ * layer that RB_MRT and RB_DEPTH point at: point them at each one in turn.
++ */
++static void
++tu5_bind_clear_layer(struct tu_cmd_buffer *cmd,
++                     struct tu_cs *cs,
++                     uint32_t layer)
++{
++   const struct tu_subpass *subpass = cmd->state.subpass;
++   const bool tiling = cmd->state.tiling->possible;
++
++   if (tiling) {
++      tu5_cond_exec_start(cs, global_iova(cmd, a5xx_gmem_mode));
++      tu5_emit_zs(cmd, subpass, cs, true, layer);
++      tu5_emit_mrt(cmd, subpass, cs, true, layer);
++      tu5_cond_exec_end(cs);
++      tu5_cond_exec_start(cs, global_iova(cmd, a5xx_sysmem_mode));
++   }
++   tu5_emit_zs(cmd, subpass, cs, false, layer);
++   tu5_emit_mrt(cmd, subpass, cs, false, layer);
++   if (tiling)
++      tu5_cond_exec_end(cs);
++}
++
+ void
+ tu5_clear_sysmem_attachments(struct tu_cmd_buffer *cmd,
+                              uint32_t attachment_count,
+@@ -804,9 +828,38 @@ tu5_clear_sysmem_attachments(struct tu_cmd_buffer *cmd,
+       }
+    }
+ 
+-   tu5_r3d_clear_rects(cmd, cs, clear_rts, clear_components, clear_value,
+-                       z_clear, z_clear_val, s_clear, s_clear_val,
+-                       rect_count, rects);
++   bool layered = subpass->multiview_mask != 0;
++   for (uint32_t i = 0; i < rect_count; i++)
++      layered |= rects[i].baseArrayLayer != 0 || rects[i].layerCount > 1;
++
++   /* A secondary does not know the attachment addresses or GMEM layout, and
++    * can only clear what is bound when it runs.
++    */
++   if (!layered || !cmd->state.attachments || !cmd->state.tiling ||
++       cmd->state.gmem_layout == TU_GMEM_LAYOUT_COUNT) {
++      tu5_r3d_clear_rects(cmd, cs, clear_rts, clear_components, clear_value,
++                          z_clear, z_clear_val, s_clear, s_clear_val,
++                          rect_count, rects);
++   } else {
++      for (uint32_t i = 0; i < rect_count; i++) {
++         for_each_layer (layer, subpass->multiview_mask, rects[i].layerCount) {
++            VkClearRect rect = rects[i];
++            rect.baseArrayLayer = 0;
++            rect.layerCount = 1;
++
++            tu5_bind_clear_layer(cmd, cs, rects[i].baseArrayLayer + layer);
++            tu5_r3d_clear_rects(cmd, cs, clear_rts, clear_components,
++                                clear_value, z_clear, z_clear_val, s_clear,
++                                s_clear_val, 1, &rect);
++         }
++      }
++      /* draws expect the first layer again */
++      tu5_bind_clear_layer(cmd, cs, 0);
++   }
++
++   /* tu5_r3d_common() turned stream-out off */
++   if (cmd->state.xfb_active)
++      tu5_emit_xfb_override(cs, false);
+ }
+ 
+ static enum pipe_format
+diff --git a/src/freedreno/vulkan/tu_cmd_buffer.cc b/src/freedreno/vulkan/tu_cmd_buffer.cc
+index f89e563e..75aeb219 100644
+--- a/src/freedreno/vulkan/tu_cmd_buffer.cc
++++ b/src/freedreno/vulkan/tu_cmd_buffer.cc
+@@ -5911,6 +5911,7 @@ tu_CmdBeginTransformFeedbackEXT(VkCommandBuffer commandBuffer,
+ 
+    if constexpr (CHIP == A5XX) {
+       tu5_emit_xfb_override(cs, false);
++      cmd->state.xfb_active = true;
+    } else {
+       tu_cs_emit_regs(cs, VPC_SO_OVERRIDE(CHIP, false));
+    }
+@@ -5977,6 +5978,7 @@ tu_CmdEndTransformFeedbackEXT(VkCommandBuffer commandBuffer,
+ 
+    if constexpr (CHIP == A5XX) {
+       tu5_emit_xfb_override(cs, true);
++      cmd->state.xfb_active = false;
+    } else {
+       tu_cs_emit_regs(cs, VPC_SO_OVERRIDE(CHIP, true));
+    }
+diff --git a/src/freedreno/vulkan/tu_cmd_buffer.h b/src/freedreno/vulkan/tu_cmd_buffer.h
+index 483ca06b..4a974e58 100644
+--- a/src/freedreno/vulkan/tu_cmd_buffer.h
++++ b/src/freedreno/vulkan/tu_cmd_buffer.h
+@@ -580,6 +580,9 @@ struct tu_cmd_state
+     */
+    uint8_t streamout_offset[IR3_MAX_SO_BUFFERS];
+ 
++   /* a5xx: between Begin and EndTransformFeedback, for clears to restore it */
++   bool xfb_active;
++
+    /* Renderpasses are tricky, because we may need to flush differently if
+     * using sysmem vs. gmem and therefore we have to delay any flushing that
+     * happens before a renderpass. So we have to have two copies of the flush
