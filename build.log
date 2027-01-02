@@ -1,0 +1,1673 @@
+284 files taken from upstream or merged
+conflict: src/freedreno/vulkan/tu_cmd_buffer.cc
+conflict: src/freedreno/vulkan/tu_device.cc
+conflict: src/gallium/frontends/rusticl/core/kernel.rs
+conflict: src/gallium/frontends/rusticl/rusticl_nir.c
+conflict: src/gallium/frontends/rusticl/rusticl_nir.h
+conflicts resolved
+warning: in the working copy of 'docs/release-calendar.csv', LF will be replaced by CRLF the next time Git touches it
+source ok: Mesa 26.3.3
+The Meson build system
+Version: 1.9.2
+Source dir: /home/runner/work/_temp/mesa
+Build dir: /home/runner/work/_temp/out/build
+Build type: cross build
+Project name: mesa
+Project version: 26.3.3
+C compiler for the host machine: /home/runner/android-ndk-r29/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android34-clang (clang 21.0.0 "Android (13989888, +pgo, +bolt, +lto, +mlgo, based on r563880c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f06077099aa41290cdb4c5e6fa0f59349)")
+C linker for the host machine: /home/runner/android-ndk-r29/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android34-clang ld.lld 21.0.0
+C++ compiler for the host machine: /home/runner/android-ndk-r29/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android34-clang++ -fno-exceptions -fno-unwind-tables -fno-asynchronous-unwind-tables --start-no-unused-arguments -static-libstdc++ --end-no-unused-arguments (clang 21.0.0 "Android (13989888, +pgo, +bolt, +lto, +mlgo, based on r563880c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f06077099aa41290cdb4c5e6fa0f59349)")
+C++ linker for the host machine: /home/runner/android-ndk-r29/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android34-clang++ -fno-exceptions -fno-unwind-tables -fno-asynchronous-unwind-tables --start-no-unused-arguments -static-libstdc++ --end-no-unused-arguments ld.lld 21.0.0
+C compiler for the build machine: cc (gcc 13.3.0 "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0")
+C linker for the build machine: cc ld.bfd 2.42
+C++ compiler for the build machine: c++ (gcc 13.3.0 "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0")
+C++ linker for the build machine: c++ ld.bfd 2.42
+Build machine cpu family: x86_64
+Build machine cpu: x86_64
+Host machine cpu family: aarch64
+Host machine cpu: armv8
+Target machine cpu family: aarch64
+Target machine cpu: armv8
+Checking for size of "void*" : 8 
+../../_temp/mesa/meson.build:651: WARNING: cannot auto-detect -mtls-dialect when cross-compiling, using compiler default
+Dependency libglvnd skipped: feature glvnd disabled
+Program glslangValidator found: YES (/usr/bin/glslangValidator)
+Dependency libva skipped: feature gallium-va disabled
+Program python3.16 found: NO
+Program python3.15 found: NO
+Program python3.14 found: NO
+Program python3.13 found: NO
+Program python3.12 found: YES 3.12.3 3.12.3 (/home/runner/venv/bin/python3.12)
+Fetching value of define "ETIME" : 62 
+Compiler for C supports arguments -gsplit-dwarf: YES 
+Compiler for C supports link arguments -Wl,--gdb-index: YES 
+Checking for function "bswap32" : YES 
+Checking for function "bswap64" : YES 
+Checking for function "clz" : YES 
+Checking for function "clzll" : YES 
+Checking for function "ctz" : YES 
+Checking for function "expect" : YES 
+Checking for function "ffs" : YES 
+Checking for function "ffsll" : YES 
+Checking for function "popcount" : YES 
+Checking for function "popcountll" : YES 
+Checking for function "unreachable" : YES 
+Checking for function "types_compatible_p" : YES 
+Checking for function "__builtin_add_overflow" : YES 
+Checking for function "__builtin_add_overflow_p" : NO 
+Checking for function "__builtin_sub_overflow_p" : NO 
+Checking for function "__builtin_arm_get_fpscr" : NO 
+Checking for function "__builtin_arm_set_fpscr" : NO 
+Checking for function "__builtin_aarch64_get_fpcr" : NO 
+Checking for function "__builtin_aarch64_set_fpcr" : NO 
+Compiler for C supports function attribute const: YES 
+Compiler for C supports function attribute flatten: YES 
+Compiler for C supports function attribute malloc: YES 
+Compiler for C supports function attribute pure: YES 
+Compiler for C supports function attribute unused: YES 
+Compiler for C supports function attribute warn_unused_result: YES 
+Compiler for C supports function attribute weak: YES 
+Compiler for C supports function attribute format: YES 
+Compiler for C supports function attribute packed: YES 
+Compiler for C supports function attribute returns_nonnull: YES 
+Compiler for C supports function attribute alias: YES 
+Compiler for C supports function attribute noreturn: YES 
+Compiler for C supports function attribute optimize: NO 
+Compiler for C supports function attribute cold: YES 
+Compiler for C supports function attribute visibility:hidden: YES 
+Checking if "__uint128_t" compiles: YES 
+Checking for function "reallocarray" : YES 
+Checking for function "fmemopen" : YES 
+Checking for function "mallinfo2" : NO 
+Checking if "gc-sections" links: YES 
+Compiler for C supports arguments -Werror=implicit-function-declaration: YES 
+Compiler for C supports arguments -Werror=missing-prototypes: YES 
+Compiler for C supports arguments -Werror=return-type: YES 
+Compiler for C supports arguments -Werror=empty-body: YES 
+Compiler for C supports arguments -Werror=incompatible-pointer-types: YES 
+Compiler for C supports arguments -Werror=int-conversion: YES 
+Compiler for C supports arguments -Wimplicit-fallthrough: YES 
+Compiler for C supports arguments -Wmisleading-indentation: YES 
+Compiler for C supports arguments -Wno-error=maybe-uninitialized: NO 
+Compiler for C supports arguments -Wno-missing-field-initializers: YES 
+Compiler for C supports arguments -Wno-format-truncation: YES 
+Compiler for C supports arguments -Wno-nonnull-compare: NO 
+Compiler for C supports arguments -fno-math-errno: YES 
+Compiler for C supports arguments -fno-trapping-math: YES 
+Compiler for C supports arguments -Qunused-arguments: YES 
+Compiler for C supports arguments -fno-common: YES 
+Compiler for C supports arguments -Wno-unknown-pragmas: YES 
+Compiler for C supports arguments -fzero-init-padding-bits=unions: NO 
+Compiler for C supports arguments -Wno-microsoft-enum-value: YES 
+Compiler for C supports arguments -Wno-unused-function: YES 
+Compiler for C supports arguments -Werror=format: YES 
+Compiler for C supports arguments -Wformat-security: YES 
+Compiler for C supports arguments -Werror=thread-safety: YES 
+Compiler for C supports arguments -ffunction-sections: YES 
+Compiler for C supports arguments -fdata-sections: YES 
+Compiler for C supports arguments -Wno-unused-variable: YES 
+Compiler for C supports arguments -Wno-unused-but-set-variable: YES 
+Compiler for C supports arguments /wd4189: NO 
+Compiler for C++ supports arguments -Werror=return-type: YES 
+Compiler for C++ supports arguments -Werror=empty-body: YES 
+Compiler for C++ supports arguments -Wmisleading-indentation: YES 
+Compiler for C++ supports arguments -Wno-error=maybe-uninitialized: NO 
+Compiler for C++ supports arguments -Wno-non-virtual-dtor: YES 
+Compiler for C++ supports arguments -Wno-missing-field-initializers: YES 
+Compiler for C++ supports arguments -Wno-format-truncation: YES 
+Compiler for C++ supports arguments -fno-math-errno: YES 
+Compiler for C++ supports arguments -fno-trapping-math: YES 
+Compiler for C++ supports arguments -Qunused-arguments: YES 
+Compiler for C++ supports arguments -flifetime-dse=1: NO 
+Compiler for C++ supports arguments -Wno-unknown-pragmas: YES 
+Compiler for C++ supports arguments -fzero-init-padding-bits=unions: NO 
+Compiler for C++ supports arguments -Wno-microsoft-enum-value: YES 
+Compiler for C++ supports arguments -Werror=format: YES 
+Compiler for C++ supports arguments -Wformat-security: YES 
+Compiler for C++ supports arguments -ffunction-sections: YES 
+Compiler for C++ supports arguments -fdata-sections: YES 
+Compiler for C++ supports arguments -Wno-unused-variable: YES 
+Compiler for C++ supports arguments -Wno-unused-but-set-variable: YES 
+Compiler for C++ supports arguments /wd4189: NO 
+Compiler for C supports arguments -Wno-override-init: YES 
+Compiler for C supports arguments -Wno-initializer-overrides: YES 
+Compiler for C supports arguments -Werror=pointer-arith: YES 
+Compiler for C supports arguments -Werror=vla: YES 
+Compiler for C supports arguments -Werror=gnu-empty-initializer: YES 
+Compiler for C supports arguments -Wgnu-pointer-arith: YES 
+Compiler for C++ supports arguments -Werror=pointer-arith: YES 
+Compiler for C++ supports arguments -Werror=vla: YES 
+Compiler for C++ supports arguments -Werror=gnu-empty-initializer: YES 
+Compiler for C++ supports arguments -Wgnu-pointer-arith: YES 
+Compiler for C supports arguments -Werror=date-time: YES 
+Compiler for C supports arguments -Werror=gnu-alignof-expression: YES 
+Compiler for C supports arguments -Werror=ignored-qualifiers: YES 
+Compiler for C supports arguments -Werror=implicit-fallthrough: YES 
+Compiler for C supports arguments -Werror=int-conversion: YES (cached)
+Compiler for C supports arguments -Werror=missing-prototypes: YES (cached)
+Compiler for C supports arguments -Werror=pragma-pack: YES 
+Compiler for C supports arguments -Werror=pragma-pack-suspicious-include: YES 
+Compiler for C supports arguments -Werror=sizeof-array-div: YES 
+Compiler for C supports arguments -Werror=string-plus-int: YES 
+Compiler for C supports arguments -Werror=unreachable-code-loop-increment: YES 
+Compiler for C++ supports arguments -D_LIBCPP_ENABLE_THREAD_SAFETY_ANNOTATIONS: YES 
+Compiler for C++ supports arguments -Werror=date-time: YES 
+Compiler for C++ supports arguments -Werror=gnu-alignof-expression: YES 
+Compiler for C++ supports arguments -Werror=ignored-qualifiers: YES 
+Compiler for C++ supports arguments -Werror=implicit-fallthrough: YES 
+Compiler for C++ supports arguments -Werror=pragma-pack: YES 
+Compiler for C++ supports arguments -Werror=pragma-pack-suspicious-include: YES 
+Compiler for C++ supports arguments -Werror=sizeof-array-div: YES 
+Compiler for C++ supports arguments -Werror=string-plus-int: YES 
+Compiler for C++ supports arguments -Werror=unreachable-code-loop-increment: YES 
+Compiler for C++ supports arguments -Werror=missing-prototypes: YES 
+Checking for function "__builtin_ia32_clflushopt" : NO 
+Checking if "GCC atomic builtins" compiles: YES 
+Checking if "GCC atomic builtins required -latomic" links: YES 
+Checking if "GCC 64bit atomics" with dependency  links: YES 
+Library ws2_32 found: NO
+Header "sys/sysmacros.h" has symbol "major" : YES 
+Header "sys/sysmacros.h" has symbol "minor" : YES 
+Header "sys/sysmacros.h" has symbol "makedev" : YES 
+Header "sys/mkdev.h" has symbol "major" : NO 
+Check usable header "sched.h" : YES 
+Checking for function "sched_getaffinity" : YES 
+Check usable header "sys/sysctl.h" : NO 
+Check usable header "xlocale.h" : YES 
+Check usable header "linux/futex.h" : YES 
+Check usable header "endian.h" : YES 
+Check usable header "dlfcn.h" : YES 
+Check usable header "sys/shm.h" : YES 
+Check usable header "cet.h" : YES 
+Check usable header "pthread_np.h" : NO 
+Check usable header "poll.h" : YES 
+Check usable header "sys/inotify.h" : YES 
+Check usable header "linux/udmabuf.h" : YES 
+Checking for function "strtof" : YES 
+Checking for function "mkostemp" : YES 
+Checking for function "memfd_create" : YES 
+Checking for function "random_r" : NO 
+Checking for function "flock" : YES 
+Checking for function "strtok_r" : YES 
+Checking for function "getrandom" : YES 
+Checking for function "qsort_s" : NO 
+Checking for function "posix_fallocate" : YES 
+Checking for function "secure_getenv" : NO 
+Checking for function "sysconf" : YES 
+Header "unistd.h" has symbol "_SC_PHYS_PAGES" : YES 
+Compiler for C++ supports arguments -fno-permissive: YES 
+Checking if "GNU qsort_r" links: NO 
+Checking if "BSD qsort_r" links: NO 
+Header "time.h" has symbol "struct timespec" : YES 
+Checking for function "thrd_create" : YES 
+Header "errno.h" has symbol "program_invocation_name" : NO 
+Header "math.h" has symbol "issignaling" : NO 
+Checking for function "posix_memalign" : YES 
+Checking whether type "struct dirent" has member "d_type" : YES 
+Checking if "strtod has locale support" links: YES 
+Checking if "Bsymbolic" links: YES 
+Checking if "version-script" links: YES 
+Checking if "dynamic-list" links: YES 
+Compiler for C supports link arguments -Wl,--build-id=sha1: YES 
+Checking for function "dlopen" : YES 
+Checking for function "dladdr" with dependency : YES 
+Checking for function "dl_iterate_phdr" : YES 
+Checking for function "clock_gettime" : YES 
+WARNING: Found pkg-config '/bin/false' but it failed when ran
+Found pkg-config: NO
+Found CMake: NO
+Run-time dependency zlib found: YES 1.3.0.1-motley
+Run-time dependency libzstd found: NO (tried pkgconfig and cmake)
+Run-time dependency threads found: YES
+Checking for function "pthread_setaffinity_np" with dependency threads: NO 
+Run-time dependency expat found: NO (tried pkgconfig and cmake)
+Looking for a fallback subproject for the dependency expat
+Downloading expat source from https://github.com/libexpat/libexpat/releases/download/R_2_5_0/expat-2.5.0.tar.xz
+Downloading expat patch from https://wrapdb.mesonbuild.com/v2/expat_2.5.0-3/get_patch
+
+Executing subproject expat 
+
+expat| Project name: expat
+expat| Project version: 2.5.0
+expat| C compiler for the host machine: /home/runner/android-ndk-r29/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android34-clang (clang 21.0.0 "Android (13989888, +pgo, +bolt, +lto, +mlgo, based on r563880c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f06077099aa41290cdb4c5e6fa0f59349)")
+expat| C linker for the host machine: /home/runner/android-ndk-r29/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android34-clang ld.lld 21.0.0
+expat| C compiler for the build machine: cc (gcc 13.3.0 "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0")
+expat| C linker for the build machine: cc ld.bfd 2.42
+expat| Run-time dependency libbsd-overlay found: NO (tried pkgconfig and cmake)
+expat| Checking for function "arc4random_buf" with dependency libbsd-overlay: YES
+expat| Checking for function "arc4random" with dependency libbsd-overlay: YES
+expat| Has header "dlfcn.h" : YES
+expat| Has header "fcntl.h" : YES
+expat| Has header "inttypes.h" : YES
+expat| Has header "memory.h" : YES
+expat| Has header "stdint.h" : YES
+expat| Has header "stdlib.h" : YES
+expat| Has header "strings.h" : YES
+expat| Has header "string.h" : YES
+expat| Has header "sys/stat.h" : YES
+expat| Has header "sys/types.h" : YES
+expat| Has header "unistd.h" : YES
+expat| Has header "stdlib.h" : YES (cached)
+expat| Has header "stdarg.h" : YES
+expat| Has header "string.h" : YES (cached)
+expat| Has header "float.h" : YES
+expat| Checking for function "getpagesize" : YES
+expat| Checking for function "mmap" : YES
+expat| Checking for function "getrandom" : YES
+expat| Header "sys/types.h" has symbol "off_t" : YES
+expat| Header "sys/types.h" has symbol "size_t" : YES
+expat| Header "sys/syscall.h" has symbol "SYS_getrandom" : YES
+expat| Configuring expat_config.h using configuration
+expat| Compiler for C supports arguments -fno-strict-aliasing: YES
+expat| Configuring libexpat.def using configuration
+expat| Build targets in project: 1
+expat| Subproject expat finished.
+
+Dependency expat from subproject subprojects/expat-2.5.0 found: YES 2.5.0
+Library m found: YES
+Run-time dependency libudev found: NO (tried pkgconfig and cmake)
+llvm-config found: NO need ['>= 8.0.0']
+Run-time dependency LLVM found: NO (tried config-tool)
+Looking for a fallback subproject for the dependency llvm (modules: bitwriter, engine, mcdisassembler, core, executionengine, scalaropts, transformutils, instcombine, native, mcjit)
+Building fallback subproject with default_library=shared
+Neither a subproject directory nor a llvm.wrap file was found.
+Subproject llvm is buildable: NO (disabling)
+Dependency llvm (modules: bitwriter, engine, mcdisassembler, core, executionengine, scalaropts, transformutils, instcombine, native, mcjit) from subproject llvm found: NO (subproject failed to configure)
+Run-time dependency spirv-tools found: NO (tried pkgconfig and cmake)
+Run-time dependency lua54 found: NO (tried pkgconfig and cmake)
+Run-time dependency lua5.4 found: NO (tried pkgconfig and cmake)
+Run-time dependency lua-5.4 found: NO (tried pkgconfig and cmake)
+Run-time dependency lua53 found: NO (tried pkgconfig and cmake)
+Run-time dependency lua5.3 found: NO (tried pkgconfig and cmake)
+Run-time dependency lua-5.3 found: NO (tried pkgconfig and cmake)
+Run-time dependency lua found: NO (tried pkgconfig and cmake)
+Run-time dependency libelf found: NO (tried pkgconfig and cmake)
+Library elf found: NO
+Run-time dependency valgrind found: NO (tried pkgconfig)
+Program bison found: YES (/usr/bin/bison)
+Program bison found: YES 3.8.2 3.8.2 (/usr/bin/bison)
+Program flex found: YES (/usr/bin/flex)
+Program ln found: YES (/usr/bin/ln)
+Dependency libunwind skipped: feature libunwind disabled
+Library sensors found: NO
+Program nm found: YES (/usr/bin/nm)
+Program symbols-check.py found: YES (/home/runner/venv/bin/python3 /home/runner/work/_temp/mesa/bin/symbols-check.py)
+Program install_megadrivers.py found: YES (/home/runner/venv/bin/python3 /home/runner/work/_temp/mesa/bin/install_megadrivers.py)
+Compiler for C supports arguments -Wno-error: YES 
+Program decode.py found: YES (/home/runner/work/_temp/mesa/src/compiler/isaspec/decode.py)
+Program encode.py found: YES (/home/runner/work/_temp/mesa/src/compiler/isaspec/encode.py)
+Run-time dependency libarchive found: NO (tried pkgconfig and cmake)
+Looking for a fallback subproject for the dependency libarchive
+Downloading libarchive source from https://github.com/libarchive/libarchive/releases/download/v3.7.2/libarchive-3.7.2.tar.xz
+Downloading libarchive patch from https://wrapdb.mesonbuild.com/v2/libarchive_3.7.2-3/get_patch
+
+Executing subproject libarchive 
+
+libarchive| Project name: libarchive
+libarchive| Project version: 3.7.2
+libarchive| C compiler for the host machine: /home/runner/android-ndk-r29/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android34-clang (clang 21.0.0 "Android (13989888, +pgo, +bolt, +lto, +mlgo, based on r563880c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f06077099aa41290cdb4c5e6fa0f59349)")
+libarchive| C linker for the host machine: /home/runner/android-ndk-r29/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android34-clang ld.lld 21.0.0
+libarchive| C compiler for the build machine: cc (gcc 13.3.0 "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0")
+libarchive| C linker for the build machine: cc ld.bfd 2.42
+libarchive| Compiler for C supports arguments -Wformat: YES
+libarchive| Compiler for C supports arguments -Wformat-security: YES (cached)
+libarchive| Checking for size of "long" : 8
+libarchive| Checking for type "__int64" : NO
+libarchive| Checking for type "int16_t" : YES
+libarchive| Checking for type "int32_t" : YES
+libarchive| Checking for type "int64_t" : YES
+libarchive| Checking for type "intmax_t" : YES
+libarchive| Checking for type "uint8_t" : YES
+libarchive| Checking for type "uint16_t" : YES
+libarchive| Checking for type "uint32_t" : YES
+libarchive| Checking for type "uint64_t" : YES
+libarchive| Checking for type "uintmax_t" : YES
+libarchive| Checking for type "unsigned __int64" : NO
+libarchive| Checking for size of "short" : 2
+libarchive| Checking for size of "int" : 4
+libarchive| Checking for size of "long" : 8
+libarchive| Checking for size of "long long" : 8
+libarchive| Checking for size of "unsigned" : 4
+libarchive| Checking for size of "unsigned long" : 8
+libarchive| Checking for size of "unsigned long long" : 8
+libarchive| Checking for size of "unsigned short" : 2
+libarchive| Checking for type "wchar_t" : YES
+libarchive| Checking for size of "wchar_t" : 4
+libarchive| Header "stdint.h" has symbol "INT32_MAX" : YES
+libarchive| Header "stdint.h" has symbol "INT32_MIN" : YES
+libarchive| Header "stdint.h" has symbol "INT64_MAX" : YES
+libarchive| Header "stdint.h" has symbol "INT64_MIN" : YES
+libarchive| Header "stdint.h" has symbol "INTMAX_MAX" : YES
+libarchive| Header "stdint.h" has symbol "INTMAX_MIN" : YES
+libarchive| Header "stdint.h" has symbol "SIZE_MAX" : YES
+libarchive| Header "limits.h" has symbol "SSIZE_MAX" : YES
+libarchive| Header "stdint.h" has symbol "UINT32_MAX" : YES
+libarchive| Header "stdint.h" has symbol "UINT64_MAX" : YES
+libarchive| Header "stdint.h" has symbol "UINTMAX_MAX" : YES
+libarchive| Header "langinfo.h" has symbol "D_MD_ORDER" : NO
+libarchive| Header "linux/fs.h" has symbol "FS_IOC_GETFLAGS" : YES
+libarchive| Header "errno.h" has symbol "EFTYPE" : NO
+libarchive| Header "errno.h" has symbol "EILSEQ" : YES
+libarchive| Header "time.h" has symbol "_mkgmtime" : NO
+libarchive| Header "time.h" has symbol "ctime_s" : NO
+libarchive| Header "time.h" has symbol "gmtime_s" : NO
+libarchive| Header "time.h" has symbol "localtime_s" : NO
+libarchive| Checking whether type "struct stat" has member "st_birthtime" : NO
+libarchive| Checking whether type "struct stat" has member "st_birthtimespec.tv_nsec" : NO
+libarchive| Checking whether type "struct stat" has member "st_mtimespec.tv_nsec" : NO
+libarchive| Checking whether type "struct stat" has member "st_mtim.tv_nsec" : YES
+libarchive| Checking whether type "struct stat" has member "st_mtime_n" : NO
+libarchive| Checking whether type "struct stat" has member "st_umtime" : NO
+libarchive| Checking whether type "struct stat" has member "st_mtime_usec" : NO
+libarchive| Checking whether type "struct stat" has member "st_blksize" : YES
+libarchive| Checking whether type "struct stat" has member "st_flags" : NO
+libarchive| Checking whether type "struct tm" has member "tm_gmtoff" : YES
+libarchive| Checking for type "acl_t" : NO
+libarchive| Checking for type "acl_entry_t" : NO
+libarchive| Checking for type "acl_permset_t" : NO
+libarchive| Checking for type "acl_tag_t" : NO
+libarchive| Header "dirent.h" has symbol "DIR" : YES
+libarchive| Checking whether type "struct tm" has member "tm_sec" : NO
+libarchive| Checking whether type "struct tm" has member "tm_sec" : NO
+libarchive| Checking whether type "struct tm" has member "tm_sec" : YES
+libarchive| Header "sys/sysmacros.h" has symbol "major" : YES (cached)
+libarchive| Header "crtdbg.h" has symbol "_CrtSetReportMode" : NO
+libarchive| Checking for type "dev_t" : YES
+libarchive| Checking for type "id_t" : YES
+libarchive| Checking for type "gid_t" : YES
+libarchive| Checking for type "mode_t" : YES
+libarchive| Checking for type "off_t" : YES
+libarchive| Checking for type "pid_t" : YES
+libarchive| Checking for type "size_t" : YES
+libarchive| Checking for type "ssize_t" : YES
+libarchive| Checking for type "uid_t" : YES
+libarchive| Run-time dependency dl found: YES
+libarchive| Run-time dependency libattr found: NO (tried pkgconfig and cmake)
+libarchive| Dependency zlib found: YES 1.3.0.1-motley (cached)
+libarchive| Run-time dependency bzip2 found: NO (tried pkgconfig and cmake)
+libarchive| Run-time dependency libb2 found: NO (tried pkgconfig and cmake)
+libarchive| Run-time dependency liblz4 found: NO (tried pkgconfig and cmake)
+libarchive| Run-time dependency libzstd found: NO (tried pkgconfig and cmake)
+libarchive| Run-time dependency liblzma found: NO (tried pkgconfig and cmake)
+libarchive| Run-time dependency lzo2 found: NO (tried pkgconfig and cmake)
+libarchive| Run-time dependency openssl found: NO (tried pkgconfig, system and cmake)
+libarchive| Run-time dependency libxml-2.0 found: NO (tried pkgconfig and cmake)
+libarchive| Dependency expat found: YES 2.5.0 (cached)
+libarchive| Run-time dependency iconv found: YES
+libarchive| Checking for function "regcomp" : YES
+libarchive| Run-time dependency libacl found: NO (tried pkgconfig and cmake)
+libarchive| Has header "copyfile.h" : NO
+libarchive| Has header "ctype.h" : YES
+libarchive| Has header "direct.h" : NO
+libarchive| Has header "errno.h" : YES
+libarchive| Has header "ext2fs/ext2_fs.h" : NO
+libarchive| Has header "fcntl.h" : YES (cached)
+libarchive| Has header "grp.h" : YES
+libarchive| Has header "iconv.h" with dependency iconv: YES
+libarchive| Has header "inttypes.h" : YES (cached)
+libarchive| Has header "io.h" : NO
+libarchive| Has header "langinfo.h" : YES
+libarchive| Has header "libxml/xmlreader.h" with dependency libxml-2.0: NO
+libarchive| Has header "libxml/xmlwriter.h" with dependency libxml-2.0: NO
+libarchive| Has header "limits.h" : YES
+libarchive| Has header "linux/ext2_fs.h" : NO
+libarchive| Has header "linux/fiemap.h" : YES
+libarchive| Has header "linux/fs.h" : YES
+libarchive| Has header "linux/magic.h" : YES
+libarchive| Has header "linux/types.h" : YES
+libarchive| Has header "localcharset.h" : NO
+libarchive| Has header "locale.h" : YES
+libarchive| Has header "membership.h" : NO
+libarchive| Has header "memory.h" : YES (cached)
+libarchive| Has header "paths.h" : YES
+libarchive| Has header "poll.h" : YES
+libarchive| Has header "process.h" : NO
+libarchive| Has header "pthread.h" : YES
+libarchive| Has header "pwd.h" : YES
+libarchive| Has header "readpassphrase.h" : NO
+libarchive| Has header "signal.h" : YES
+libarchive| Has header "spawn.h" : YES
+libarchive| Has header "stdarg.h" : YES (cached)
+libarchive| Has header "stdint.h" : YES (cached)
+libarchive| Has header "stdlib.h" : YES (cached)
+libarchive| Has header "string.h" : YES (cached)
+libarchive| Has header "strings.h" : YES (cached)
+libarchive| Has header "sys/acl.h" : NO
+libarchive| Has header "sys/cdefs.h" : YES
+libarchive| Has header "sys/ea.h" : NO
+libarchive| Has header "sys/extattr.h" : NO
+libarchive| Has header "sys/ioctl.h" : YES
+libarchive| Has header "sys/mkdev.h" : NO
+libarchive| Has header "sys/mount.h" : YES
+libarchive| Has header "sys/param.h" : YES
+libarchive| Has header "sys/poll.h" : YES
+libarchive| Has header "sys/richacl.h" : NO
+libarchive| Has header "sys/select.h" : YES
+libarchive| Has header "sys/stat.h" : YES (cached)
+libarchive| Has header "sys/statfs.h" : YES
+libarchive| Has header "sys/statvfs.h" : YES
+libarchive| Has header "sys/sysmacros.h" : YES
+libarchive| Has header "sys/time.h" : YES
+libarchive| Has header "sys/types.h" : YES (cached)
+libarchive| Has header "sys/utime.h" : NO
+libarchive| Has header "sys/utsname.h" : YES
+libarchive| Has header "sys/vfs.h" : YES
+libarchive| Has header "sys/wait.h" : YES
+libarchive| Has header "sys/xattr.h" : YES
+libarchive| Has header "time.h" : YES
+libarchive| Has header "unistd.h" : YES (cached)
+libarchive| Has header "utime.h" : YES
+libarchive| Has header "wchar.h" : YES
+libarchive| Has header "wctype.h" : YES
+libarchive| Has header "wincrypt.h" : NO
+libarchive| Has header "windows.h" : NO
+libarchive| Has header "winioctl.h" : NO
+libarchive| Checking for function "arc4random_buf" : YES (cached)
+libarchive| Checking for function "chflags" : NO
+libarchive| Checking for function "chown" : YES
+libarchive| Checking for function "chroot" : YES
+libarchive| Checking for function "ctime_r" : YES
+libarchive| Checking for function "cygwin_conv_path" : NO
+libarchive| Checking for function "dirfd" : YES
+libarchive| Checking for function "fchdir" : YES
+libarchive| Checking for function "fchflags" : NO
+libarchive| Checking for function "fchmod" : YES
+libarchive| Checking for function "fchown" : YES
+libarchive| Checking for function "fcntl" : YES
+libarchive| Checking for function "fdopendir" : YES
+libarchive| Checking for function "fgetxattr" : YES
+libarchive| Checking for function "flistxattr" : YES
+libarchive| Checking for function "fork" : YES
+libarchive| Checking for function "fseeko" : YES
+libarchive| Checking for function "fsetxattr" : YES
+libarchive| Checking for function "fstat" : YES
+libarchive| Checking for function "fstatat" : YES
+libarchive| Checking for function "fstatfs" : YES
+libarchive| Checking for function "fstatvfs" : YES
+libarchive| Checking for function "ftruncate" : YES
+libarchive| Checking for function "futimens" : YES
+libarchive| Checking for function "futimes" : YES
+libarchive| Checking for function "futimesat" : YES
+libarchive| Checking for function "geteuid" : YES
+libarchive| Checking for function "getgrgid_r" : YES
+libarchive| Checking for function "getgrnam_r" : YES
+libarchive| Checking for function "getpwnam_r" : YES
+libarchive| Checking for function "getpwuid_r" : YES
+libarchive| Checking for function "getpid" : YES
+libarchive| Checking for function "getvfsbyname" : NO
+libarchive| Checking for function "getxattr" : YES
+libarchive| Checking for function "gmtime_r" : YES
+libarchive| Checking for function "lchflags" : NO
+libarchive| Checking for function "lchmod" : NO
+libarchive| Checking for function "lchown" : YES
+libarchive| Checking for function "lgetxattr" : YES
+libarchive| Checking for function "link" : YES
+libarchive| Checking for function "linkat" : YES
+libarchive| Checking for function "listxattr" : YES
+libarchive| Checking for function "llistxattr" : YES
+libarchive| Checking for function "locale_charset" with dependency iconv: NO
+libarchive| Checking for function "localtime_r" : YES
+libarchive| Checking for function "lsetxattr" : YES
+libarchive| Checking for function "lstat" : YES
+libarchive| Checking for function "lutimes" : YES
+libarchive| Checking for function "mbrtowc" : YES
+libarchive| Checking for function "memmove" : YES
+libarchive| Checking for function "mkdir" : YES
+libarchive| Checking for function "mkfifo" : YES
+libarchive| Checking for function "mknod" : YES
+libarchive| Checking for function "mkstemp" : YES
+libarchive| Checking for function "nl_langinfo" : YES
+libarchive| Checking for function "openat" : YES
+libarchive| Checking for function "pipe" : YES
+libarchive| Checking for function "poll" : YES
+libarchive| Checking for function "posix_spawnp" : YES
+libarchive| Checking for function "readdir_r" : YES
+libarchive| Checking for function "readlink" : YES
+libarchive| Checking for function "readlinkat" : YES
+libarchive| Checking for function "readpassphrase" : NO
+libarchive| Checking for function "select" : YES
+libarchive| Checking for function "setenv" : YES
+libarchive| Checking for function "setlocale" : YES
+libarchive| Checking for function "setxattr" : YES
+libarchive| Checking for function "sigaction" : YES
+libarchive| Checking for function "statfs" : YES
+libarchive| Checking for function "statvfs" : YES
+libarchive| Checking for function "strchr" : YES
+libarchive| Checking for function "strdup" : YES
+libarchive| Checking for function "strerror" : YES
+libarchive| Checking for function "strerror_r" : YES
+libarchive| Checking for function "strftime" : YES
+libarchive| Checking for function "strncpy_s" : NO
+libarchive| Checking for function "strnlen" : YES
+libarchive| Checking for function "strrchr" : YES
+libarchive| Checking for function "symlink" : YES
+libarchive| Checking for function "timegm" : YES
+libarchive| Checking for function "tzset" : YES
+libarchive| Checking for function "unlinkat" : YES
+libarchive| Checking for function "unsetenv" : YES
+libarchive| Checking for function "utime" : YES
+libarchive| Checking for function "utimes" : YES
+libarchive| Checking for function "utimensat" : YES
+libarchive| Checking for function "vprintf" : YES
+libarchive| Checking for function "vfork" : YES
+libarchive| Checking for function "wcrtomb" : YES
+libarchive| Checking for function "wcscmp" : YES
+libarchive| Checking for function "wcscpy" : YES
+libarchive| Checking for function "wcslen" : YES
+libarchive| Checking for function "wctomb" : YES
+libarchive| Checking for function "wmemcmp" : YES
+libarchive| Checking for function "wmemcpy" : YES
+libarchive| Checking for function "wmemmove" : YES
+libarchive| Checking for function "_fseeki64" : NO
+libarchive| Checking for function "_get_timezone" : NO
+libarchive| Configuring config.h using configuration
+libarchive| Build targets in project: 75
+libarchive| Subproject libarchive finished.
+
+Dependency libarchive from subproject subprojects/libarchive-3.7.2 found: YES 3.7.2
+Run-time dependency libxml-2.0 found: NO (tried pkgconfig and cmake)
+Looking for a fallback subproject for the dependency libxml-2.0
+Downloading libxml2 source from https://download.gnome.org/sources/libxml2/2.11/libxml2-2.11.6.tar.xz
+Downloading libxml2 patch from https://wrapdb.mesonbuild.com/v2/libxml2_2.11.6-1/get_patch
+
+Executing subproject libxml2 
+
+libxml2| Project name: libxml2
+libxml2| Project version: 2.11.6
+libxml2| C compiler for the host machine: /home/runner/android-ndk-r29/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android34-clang (clang 21.0.0 "Android (13989888, +pgo, +bolt, +lto, +mlgo, based on r563880c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f06077099aa41290cdb4c5e6fa0f59349)")
+libxml2| C linker for the host machine: /home/runner/android-ndk-r29/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android34-clang ld.lld 21.0.0
+libxml2| C compiler for the build machine: cc (gcc 13.3.0 "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0")
+libxml2| C linker for the build machine: cc ld.bfd 2.42
+libxml2| Compiler for C supports function attribute destructor: YES
+libxml2| Header "sys/socket.h" has symbol "AF_INET6" : YES
+libxml2| Header "stdlib.h" has symbol "rand_r" : YES
+libxml2| Header "stdarg.h" has symbol "va_copy" : YES
+libxml2| Header "stdarg.h" has symbol "__va_copy" : YES
+libxml2| Dependency dl found: YES unknown (cached)
+libxml2| Library m found: YES
+libxml2| Dependency iconv found: YES unknown (cached)
+libxml2| Dependency threads found: YES unknown (cached)
+libxml2| Run-time dependency liblzma found: NO (tried pkgconfig and cmake)
+libxml2| Dependency zlib found: YES 1.3.0.1-motley (cached)
+libxml2| Library readline found: NO
+libxml2| Library history found: NO
+libxml2| Library ws2_32 found: NO
+libxml2| Has header "arpa/inet.h" : YES
+libxml2| Has header "arpa/nameser.h" : YES
+libxml2| Has header "dl.h" : NO
+libxml2| Has header "fcntl.h" : YES (cached)
+libxml2| Has header "float.h" : YES (cached)
+libxml2| Has header "inttypes.h" : YES (cached)
+libxml2| Has header "netdb.h" : YES
+libxml2| Has header "netinet/in.h" : YES
+libxml2| Has header "poll.h" : YES (cached)
+libxml2| Has header "pthread.h" with dependency threads: YES
+libxml2| Has header "resolv.h" : YES
+libxml2| Has header "stdint.h" : YES (cached)
+libxml2| Has header "sys/mman.h" : YES
+libxml2| Has header "sys/select.h" : YES (cached)
+libxml2| Has header "sys/socket.h" : YES
+libxml2| Has header "sys/stat.h" : YES (cached)
+libxml2| Has header "sys/time.h" : YES (cached)
+libxml2| Has header "sys/timeb.h" : NO
+libxml2| Has header "sys/types.h" : YES (cached)
+libxml2| Has header "unistd.h" : YES (cached)
+libxml2| Checking for function "ftime" : NO
+libxml2| Checking for function "getaddrinfo" with dependency -lws2_32: YES
+libxml2| Checking for function "gettimeofday" : YES
+libxml2| Checking for function "isascii" : YES
+libxml2| Checking for function "mmap" : YES (cached)
+libxml2| Checking for function "munmap" : YES
+libxml2| Checking for function "putenv" : YES
+libxml2| Checking for function "stat" : YES
+libxml2| Configuring config.h using configuration
+libxml2| Checking for function "printf" : YES
+libxml2| Checking for function "sprintf" : YES
+libxml2| Checking for function "fprintf" : YES
+libxml2| Checking for function "snprintf" : YES
+libxml2| Checking for function "vfprintf" : YES
+libxml2| Checking for function "vsprintf" : YES
+libxml2| Checking for function "vsnprintf" : YES
+libxml2| Checking for function "sscanf" : YES
+libxml2| Configuring xmlversion.h using configuration
+libxml2| Build targets in project: 78
+libxml2| Subproject libxml2 finished.
+
+Dependency libxml-2.0 from subproject subprojects/libxml2-2.11.6 found: YES 2.11.6
+Program gzip found: YES (/usr/bin/gzip)
+Run-time dependency libconfig found: NO (tried pkgconfig and cmake)
+ncursesw6-config found: NO
+Run-time dependency curses found: NO (tried pkgconfig, pkgconfig, pkgconfig, pkgconfig, config-tool and system)
+Compiler for C++ supports arguments -fno-exceptions: YES 
+Compiler for C++ supports arguments -fno-rtti: YES 
+Compiler for C++ supports arguments -Wno-address-of-temporary: YES 
+Compiler for C++ supports arguments -Wno-array-bounds: YES 
+Compiler for C++ supports arguments -Wno-c++11-narrowing: YES 
+Compiler for C++ supports arguments -Wno-c99-designator: YES 
+Compiler for C++ supports arguments -Wno-class-memaccess: NO 
+Compiler for C++ supports arguments -Wno-missing-braces: YES 
+Compiler for C++ supports arguments -Wno-narrowing: YES 
+Compiler for C++ supports arguments -Wno-pointer-arith: YES 
+Compiler for C++ supports arguments -Wno-reorder-init-list: YES 
+Compiler for C++ supports arguments -Wno-sign-compare: YES 
+Compiler for C++ supports arguments -Wno-switch: YES 
+Compiler for C++ supports arguments -Wno-unused-function: YES 
+Compiler for C++ supports arguments -Wno-vla-cxx-extension: YES 
+Compiler for C++ supports arguments -Wno-writable-strings: YES 
+Compiler for C++ supports arguments -Wno-write-strings: YES 
+Program sphinx-build skipped: feature html-docs disabled
+Build targets in project: 150
+
+libarchive 3.7.2
+
+    regex support: glibc
+
+mesa 26.3.3
+
+  Directories
+    prefix              : /usr/local
+    libdir              : lib
+    includedir          : include
+
+  Common C and C++ arguments
+    c_cpp_args          : -fno-emulated-tls
+
+  OpenGL
+    OpenGL              : NO
+    ES1                 : NO
+    ES2                 : NO
+    GLVND               : NO
+
+  DRI
+    Platform            : none
+    Driver dir          : /usr/local/lib/dri
+
+  GLX
+    Enabled             : NO
+    Provider            : None
+
+  EGL
+    Enabled             : NO
+
+  GBM
+    Enabled             : NO
+
+  Vulkan
+    Drivers             : freedreno
+    Platforms           : android
+    ICD dir             : share/vulkan/icd.d
+    Intel Ray tracing   : NO
+
+  Video
+    Codecs              : all_free av1dec av1enc vp9dec mpeg12dec jpegdec
+    APIs                : vulkan
+    Encoding            : YES
+
+  LLVM
+    Required            : auto
+
+  Gallium
+    Enabled             : NO
+
+  Perfetto
+    Enabled             : NO
+
+  Teflon (TensorFlow Lite delegate)
+    Enabled             : NO
+
+  Torx (PyTorch backend)
+    Enabled             : NO
+
+  Subprojects
+    expat               : YES
+    libarchive          : YES
+    libxml2             : YES
+    llvm                : NO
+                          Neither a subproject directory nor a llvm.wrap file was found.
+
+  User defined options
+    Cross files         : /home/runner/work/_temp/out/cross.ini
+    android-libbacktrace: disabled
+    android-strict      : false
+    android-stub        : true
+    buildtype           : release
+    egl                 : disabled
+    freedreno-kmds      : kgsl
+    gallium-drivers     : 
+    platform-sdk-version: 29
+    platforms           : android
+    vulkan-drivers      : freedreno
+
+Found ninja-1.13.2.git.kitware.jobserver-pipe-1 at /home/runner/venv/bin/ninja
+ninja: Entering directory `/home/runner/work/_temp/out/build'
+[1/907] Compiling C object subprojects/expat-2.5.0/libexpat.so.p/lib_xmlrole.c.o
+[2/907] Generating src/freedreno/registers/adreno/a2xx.py with a custom command (wrapped by meson to capture output)
+[3/907] Generating src/freedreno/registers/adreno/a3xx.py with a custom command (wrapped by meson to capture output)
+[4/907] Generating src/freedreno/registers/adreno/a5xx.py with a custom command (wrapped by meson to capture output)
+[5/907] Generating src/freedreno/registers/adreno/a4xx.py with a custom command (wrapped by meson to capture output)
+[6/907] Generating src/freedreno/registers/adreno/a6xx_enums.py with a custom command (wrapped by meson to capture output)
+[7/907] Generating src/freedreno/registers/adreno/a6xx.py with a custom command (wrapped by meson to capture output)
+[8/907] Generating src/freedreno/registers/adreno/a6xx_perfcntrs.py with a custom command (wrapped by meson to capture output)
+[9/907] Generating src/freedreno/registers/adreno/a6xx_descriptors.py with a custom command (wrapped by meson to capture output)
+[10/907] Generating src/freedreno/registers/adreno/a7xx_enums.py with a custom command (wrapped by meson to capture output)
+[11/907] Generating src/freedreno/registers/adreno/a7xx_perfcntrs.py with a custom command (wrapped by meson to capture output)
+[12/907] Generating src/util/format/u_format_gen.h with a custom command (wrapped by meson to capture output)
+[13/907] Generating src/freedreno/registers/adreno/a8xx_perfcntrs.py with a custom command (wrapped by meson to capture output)
+[14/907] Compiling C++ object src/android_stub/libhardware.so.p/hardware_stub.cpp.o
+[15/907] Generating src/freedreno/registers/adreno/a8xx_enums.py with a custom command (wrapped by meson to capture output)
+[16/907] Compiling C++ object src/android_stub/liblog.so.p/log_stub.cpp.o
+[17/907] Compiling C++ object src/android_stub/libsync.so.p/sync_stub.cpp.o
+[18/907] Generating src/freedreno/registers/adreno/a8xx_descriptors.py with a custom command (wrapped by meson to capture output)
+[19/907] Compiling C++ object src/android_stub/libnativewindow.so.p/nativewindow_stub.cpp.o
+[20/907] Generating src/util/driconf_static.h with a custom command
+[21/907] Generating src/util/shader_stats.h with a custom command (wrapped by meson to capture output)
+[22/907] Generating src/git_sha1.h with a custom command
+[23/907] Compiling C object subprojects/expat-2.5.0/libexpat.so.p/lib_xmlparse.c.o
+[24/907] Generating src/compiler/builtin_types.c with a custom command
+[25/907] Compiling C object subprojects/expat-2.5.0/libexpat.so.p/lib_xmltok.c.o
+[26/907] Generating src/compiler/builtin_types.h with a custom command
+[27/907] Linking target subprojects/expat-2.5.0/libexpat.so
+[28/907] Generating src/util/format/u_format_table.c with a custom command (wrapped by meson to capture output)
+[29/907] Generating symbol file subprojects/expat-2.5.0/libexpat.so.p/libexpat.so.symbols
+[30/907] Generating src/compiler/ir_expression_operation.h with a custom command (wrapped by meson to capture output)
+[31/907] Generating src/compiler/nir/nir_builder_opcodes.h with a custom command (wrapped by meson to capture output)
+[32/907] Generating src/util/format/u_format_pack.h with a custom command (wrapped by meson to capture output)
+[33/907] Generating src/compiler/nir/nir_opcodes.c with a custom command (wrapped by meson to capture output)
+[34/907] Generating src/compiler/nir/nir_opcodes.h with a custom command (wrapped by meson to capture output)
+[35/907] Generating src/compiler/nir/nir_constant_expressions.c with a custom command (wrapped by meson to capture output)
+[36/907] Generating src/compiler/nir/nir_intrinsics.h with a custom command
+[37/907] Generating src/compiler/nir/nir_intrinsic.c with a custom command
+[38/907] Generating src/compiler/nir/nir_intrinsics_indices.h with a custom command
+[39/907] Generating src/compiler/spirv/vtn_generator_ids.h with a custom command
+[40/907] Generating src/compiler/spirv/vtn_gather_types.c with a custom command
+[41/907] Generating src/compiler/spirv/spirv_info with a custom command
+[42/907] Generating src/vulkan/util/vk_extensions with a custom command
+[43/907] Generating src/vulkan/util/vk_dispatch_table with a custom command
+[44/907] Generating src/vulkan/util/vk_struct_type_cast with a custom command
+[45/907] Generating src/vulkan/util/vk_enum_to_str with a custom command
+[46/907] Generating src/vulkan/runtime/vk_dispatch_trampolines with a custom command
+[47/907] Generating src/vulkan/runtime/vk_common_entrypoints with a custom command
+[48/907] Generating src/vulkan/runtime/vk_cmd_enqueue_entrypoints with a custom command
+[49/907] Generating src/util/format_srgb with a custom command (wrapped by meson to capture output)
+[50/907] Generating src/vulkan/runtime/vk_physical_device_features with a custom command
+[51/907] Generating src/vulkan/runtime/vk_cmd_queue with a custom command
+[52/907] Generating src/vulkan/runtime/bvh/id_prefix_sum.spv.h with a custom command
+[53/907] Generating src/vulkan/runtime/vk_physical_device_properties with a custom command
+[54/907] Generating src/vulkan/runtime/vk_physical_device_spirv_caps with a custom command
+[55/907] Generating src/vulkan/runtime/vk_synchronization_helpers with a custom command
+[56/907] Generating src/vulkan/runtime/bvh/lbvh_generate_ir.spv.h with a custom command
+[57/907] Generating src/vulkan/runtime/bvh/lbvh_main.spv.h with a custom command
+[58/907] Generating src/vulkan/runtime/bvh/leaf.spv.h with a custom command
+[59/907] Generating src/vulkan/runtime/bvh/ploc_internal.spv.h with a custom command
+[60/907] Generating src/vulkan/runtime/bvh/morton_sort_64.spv.h with a custom command
+[61/907] Generating src/vulkan/runtime/bvh/morton_sort_32.spv.h with a custom command
+[62/907] Generating src/vulkan/runtime/bvh/pair_triangles.spv.h with a custom command
+[63/907] Generating src/vulkan/runtime/bvh/hploc_internal.spv.h with a custom command
+[64/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_check_magic.c.o
+[65/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_cmdline.c.o
+[66/907] Generating src/vulkan/runtime/astc_spv.h with a custom command
+[67/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_cryptor.c.o
+[68/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_digest.c.o
+[69/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_entry_copy_stat.c.o
+[70/907] Generating src/vulkan/wsi/wsi_entrypoints with a custom command
+[71/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_entry_sparse.c.o
+[72/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_entry_stat.c.o
+[73/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_entry_link_resolver.c.o
+[74/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_entry_strmode.c.o
+[75/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_entry_xattr.c.o
+[76/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_hmac.c.o
+[77/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_entry.c.o
+[78/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_options.c.o
+[79/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_pack_dev.c.o
+[80/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_acl.c.o
+[81/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_getdate.c.o
+[82/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_match.c.o
+[83/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_pathmatch.c.o
+[84/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_random.c.o
+[85/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_rb.c.o
+[86/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_read_add_passphrase.c.o
+[87/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_ppmd8.c.o
+[88/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_read_append_filter.c.o
+[89/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_read_data_into_fd.c.o
+[90/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_read.c.o
+[91/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_ppmd7.c.o
+[92/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_read_disk_entry_from_file.c.o
+[93/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_read_disk_set_standard_lookup.c.o
+[94/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_read_extract.c.o
+[95/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_read_open_fd.c.o
+[96/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_read_extract2.c.o
+[97/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_read_open_file.c.o
+[98/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_read_open_filename.c.o
+[99/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_read_open_memory.c.o
+[100/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_read_support_filter_all.c.o
+[101/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_read_set_format.c.o
+[102/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_read_set_options.c.o
+[103/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_read_support_filter_by_code.c.o
+[104/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_read_support_filter_bzip2.c.o
+[105/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_read_support_filter_grzip.c.o
+[106/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_read_disk_posix.c.o
+[107/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_read_support_filter_compress.c.o
+[108/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_read_support_filter_lrzip.c.o
+[109/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_read_support_filter_lz4.c.o
+[110/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_read_support_filter_gzip.c.o
+[111/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_read_support_filter_lzop.c.o
+[112/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_read_support_filter_none.c.o
+[113/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_read_support_filter_program.c.o
+[114/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_read_support_filter_zstd.c.o
+[115/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_read_support_filter_rpm.c.o
+[116/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_read_support_filter_xz.c.o
+[117/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_read_support_format_all.c.o
+[118/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_read_support_format_by_code.c.o
+[119/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_read_support_filter_uu.c.o
+[120/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_read_support_format_ar.c.o
+[121/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_read_support_format_empty.c.o
+[122/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_read_support_format_cpio.c.o
+[123/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_read_support_format_7zip.c.o
+[124/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_read_support_format_mtree.c.o
+[125/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_read_support_format_iso9660.c.o
+[126/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_read_support_format_cab.c.o
+[127/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_read_support_format_lha.c.o
+[128/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_read_support_format_raw.c.o
+[129/907] Generating src/vulkan/runtime/vk_format_info with a custom command
+[130/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_read_support_format_rar5.c.o
+[131/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_read_support_format_xar.c.o
+[132/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_read_support_format_warc.c.o
+[133/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_string_sprintf.c.o
+[134/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_read_support_format_rar.c.o
+[135/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_util.c.o
+[136/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_read_support_format_tar.c.o
+[137/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_version_details.c.o
+[138/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_virtual.c.o
+[139/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_write_add_filter_b64encode.c.o
+[140/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_write_add_filter.c.o
+[141/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_write_add_filter_by_name.c.o
+[142/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_write_add_filter_compress.c.o
+[143/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_write.c.o
+[144/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_write_add_filter_bzip2.c.o
+[145/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_string.c.o
+[146/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_write_add_filter_grzip.c.o
+[147/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_read_support_format_zip.c.o
+[148/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_write_add_filter_gzip.c.o
+[149/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_write_add_filter_none.c.o
+[150/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_write_add_filter_lrzip.c.o
+[151/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_write_add_filter_lzop.c.o
+[152/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_write_add_filter_lz4.c.o
+[153/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_write_add_filter_xz.c.o
+[154/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_write_add_filter_uuencode.c.o
+[155/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_write_add_filter_program.c.o
+[156/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_write_add_filter_zstd.c.o
+[157/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_write_open_fd.c.o
+[158/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_write_disk_set_standard_lookup.c.o
+[159/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_write_open_file.c.o
+[160/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_write_open_filename.c.o
+[161/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_write_open_memory.c.o
+[162/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_write_set_format.c.o
+[163/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_write_set_format_cpio.c.o
+[164/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_write_set_format_by_name.c.o
+[165/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_write_set_format_ar.c.o
+[166/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_write_set_format_cpio_binary.c.o
+[167/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_write_disk_posix.c.o
+[168/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_write_set_format_cpio_newc.c.o
+[169/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_write_set_format_filter_by_ext.c.o
+[170/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_write_set_format_7zip.c.o
+[171/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_write_set_format_cpio_odc.c.o
+[172/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_write_set_format_raw.c.o
+[173/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_write_set_format_gnutar.c.o
+[174/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_write_set_format_shar.c.o
+[175/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_write_set_format_pax.c.o
+[176/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_write_set_format_ustar.c.o
+[177/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_write_set_format_warc.c.o
+[178/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_write_set_format_xar.c.o
+[179/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_write_set_format_mtree.c.o
+[180/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_write_set_format_v7tar.c.o
+[181/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_write_set_passphrase.c.o
+[182/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_write_set_options.c.o
+[183/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/filter_fork_posix.c.o
+[184/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/xxhash.c.o
+[185/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_write_set_format_zip.c.o
+[186/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_blake2sp_ref.c.o
+[187/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_blake2s_ref.c.o
+[188/907] Compiling C object subprojects/libxml2-2.11.6/libxml2.so.p/SAX.c.o
+[189/907] Compiling C object subprojects/libxml2-2.11.6/libxml2.so.p/HTMLtree.c.o
+[190/907] Compiling C object subprojects/libxml2-2.11.6/libxml2.so.p/buf.c.o
+[191/907] Compiling C object subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/archive_write_set_format_iso9660.c.o
+[192/907] Compiling C object subprojects/libxml2-2.11.6/libxml2.so.p/chvalid.c.o
+[193/907] Compiling C object subprojects/libxml2-2.11.6/libxml2.so.p/c14n.c.o
+[194/907] Compiling C object subprojects/libxml2-2.11.6/libxml2.so.p/SAX2.c.o
+[195/907] Compiling C object subprojects/libxml2-2.11.6/libxml2.so.p/dict.c.o
+[196/907] Compiling C object subprojects/libxml2-2.11.6/libxml2.so.p/entities.c.o
+[197/907] Compiling C object subprojects/libxml2-2.11.6/libxml2.so.p/debugXML.c.o
+[198/907] Compiling C object subprojects/libxml2-2.11.6/libxml2.so.p/catalog.c.o
+[199/907] Compiling C object subprojects/libxml2-2.11.6/libxml2.so.p/error.c.o
+[200/907] Compiling C object subprojects/libxml2-2.11.6/libxml2.so.p/encoding.c.o
+[201/907] Compiling C object subprojects/libxml2-2.11.6/libxml2.so.p/globals.c.o
+[202/907] Compiling C object subprojects/libxml2-2.11.6/libxml2.so.p/legacy.c.o
+[203/907] Compiling C object subprojects/libxml2-2.11.6/libxml2.so.p/nanoftp.c.o
+[204/907] Compiling C object subprojects/libxml2-2.11.6/libxml2.so.p/list.c.o
+[205/907] Compiling C object subprojects/libxml2-2.11.6/libxml2.so.p/nanohttp.c.o
+[206/907] Compiling C object subprojects/libxml2-2.11.6/libxml2.so.p/hash.c.o
+[207/907] Compiling C object subprojects/libxml2-2.11.6/libxml2.so.p/HTMLparser.c.o
+[208/907] Compiling C object subprojects/libxml2-2.11.6/libxml2.so.p/parserInternals.c.o
+[209/907] Compiling C object subprojects/libxml2-2.11.6/libxml2.so.p/threads.c.o
+[210/907] Compiling C object subprojects/libxml2-2.11.6/libxml2.so.p/schematron.c.o
+[211/907] Compiling C object subprojects/libxml2-2.11.6/libxml2.so.p/pattern.c.o
+[212/907] Compiling C object subprojects/libxml2-2.11.6/libxml2.so.p/uri.c.o
+[213/907] Compiling C object subprojects/libxml2-2.11.6/libxml2.so.p/relaxng.c.o
+[214/907] Compiling C object subprojects/libxml2-2.11.6/libxml2.so.p/valid.c.o
+[215/907] Compiling C object subprojects/libxml2-2.11.6/libxml2.so.p/xlink.c.o
+[216/907] Compiling C object subprojects/libxml2-2.11.6/libxml2.so.p/xinclude.c.o
+[217/907] Compiling C object subprojects/libxml2-2.11.6/libxml2.so.p/xmlmemory.c.o
+[218/907] Compiling C object subprojects/libxml2-2.11.6/libxml2.so.p/xmlmodule.c.o
+[219/907] Compiling C object subprojects/libxml2-2.11.6/libxml2.so.p/xmlIO.c.o
+[220/907] Compiling C object subprojects/libxml2-2.11.6/libxml2.so.p/xmlreader.c.o
+[221/907] Compiling C object subprojects/libxml2-2.11.6/libxml2.so.p/tree.c.o
+[222/907] Compiling C object subprojects/libxml2-2.11.6/libxml2.so.p/xmlsave.c.o
+[223/907] Compiling C object subprojects/libxml2-2.11.6/libxml2.so.p/parser.c.o
+[224/907] Compiling C object subprojects/libxml2-2.11.6/libxml2.so.p/xmlstring.c.o
+[225/907] Compiling C object subprojects/libxml2-2.11.6/libxml2.so.p/xmlunicode.c.o
+[226/907] Compiling C object subprojects/libxml2-2.11.6/libxml2.so.p/xmlregexp.c.o
+[227/907] Compiling C object subprojects/libxml2-2.11.6/libxml2.so.p/xpointer.c.o
+[228/907] Compiling C object subprojects/libxml2-2.11.6/libxml2.so.p/xzlib.c.o
+[229/907] Compiling C object subprojects/libxml2-2.11.6/libxml2.so.p/xmlwriter.c.o
+[230/907] Generating src/freedreno/registers/adreno/adreno_pm4.xml.h with a custom command (wrapped by meson to capture output)
+[231/907] Generating src/freedreno/registers/adreno/a2xx.xml.h with a custom command (wrapped by meson to capture output)
+[232/907] Generating src/freedreno/registers/adreno/adreno-pm4-pack.xml.h with a custom command (wrapped by meson to capture output)
+[233/907] Compiling C object subprojects/libxml2-2.11.6/libxml2.so.p/xmlschemastypes.c.o
+[234/907] Generating src/freedreno/registers/adreno/a3xx.xml.h with a custom command (wrapped by meson to capture output)
+[235/907] Generating src/freedreno/registers/adreno/a4xx.xml.h with a custom command (wrapped by meson to capture output)
+[236/907] Generating src/freedreno/registers/adreno/a5xx.xml.h with a custom command (wrapped by meson to capture output)
+[237/907] Generating src/freedreno/registers/adreno/a6xx.xml.h with a custom command (wrapped by meson to capture output)
+[238/907] Generating src/freedreno/registers/adreno/a6xx_perfcntrs.xml.h with a custom command (wrapped by meson to capture output)
+[239/907] Generating src/freedreno/registers/adreno/a6xx_enums.xml.h with a custom command (wrapped by meson to capture output)
+[240/907] Generating src/freedreno/registers/adreno/a6xx_descriptors.xml.h with a custom command (wrapped by meson to capture output)
+[241/907] Generating src/freedreno/registers/adreno/a7xx_perfcntrs.xml.h with a custom command (wrapped by meson to capture output)
+[242/907] Generating src/freedreno/registers/adreno/a7xx_enums.xml.h with a custom command (wrapped by meson to capture output)
+[243/907] Generating src/freedreno/registers/adreno/a8xx_enums.xml.h with a custom command (wrapped by meson to capture output)
+[244/907] Generating src/freedreno/registers/adreno/a8xx_descriptors.xml.h with a custom command (wrapped by meson to capture output)
+[245/907] Generating src/freedreno/registers/adreno/a8xx_perfcntrs.xml.h with a custom command (wrapped by meson to capture output)
+[246/907] Generating src/freedreno/registers/adreno/a6xx_gmu.xml.h with a custom command (wrapped by meson to capture output)
+[247/907] Generating src/freedreno/registers/adreno/ocmem.xml.h with a custom command (wrapped by meson to capture output)
+[248/907] Generating src/freedreno/registers/adreno/adreno_control_regs.xml.h with a custom command (wrapped by meson to capture output)
+[249/907] Generating src/freedreno/registers/adreno/adreno_common.xml.h with a custom command (wrapped by meson to capture output)
+[250/907] Generating src/freedreno/registers/adreno/adreno_pipe_regs.xml.h with a custom command (wrapped by meson to capture output)
+[251/907] Generating src/freedreno/registers/adreno/a2xx_perfcntrs.json.h with a custom command (wrapped by meson to capture output)
+[252/907] Compiling C object subprojects/libxml2-2.11.6/libxml2.so.p/xpath.c.o
+[253/907] Generating src/freedreno/registers/adreno/a5xx_perfcntrs.json.h with a custom command (wrapped by meson to capture output)
+[254/907] Generating src/freedreno/registers/adreno/a7xx_perfcntrs.json.h with a custom command (wrapped by meson to capture output)
+[255/907] Generating src/freedreno/registers/adreno/a6xx_perfcntrs.json.h with a custom command (wrapped by meson to capture output)
+[256/907] Generating src/freedreno/registers/adreno/a8xx_perfcntrs.json.h with a custom command (wrapped by meson to capture output)
+[257/907] Generating src/freedreno/common/freedreno_devices.h with a custom command (wrapped by meson to capture output)
+[258/907] Generating src/freedreno/registers/adreno/a6xx-pack.xml.h with a custom command (wrapped by meson to capture output)
+[259/907] Generating src/freedreno/registers/adreno.xml.h with a custom command (wrapped by meson to capture output)
+[260/907] Generating src/freedreno/isa/ir3-isa with a custom command
+[261/907] Generating src/freedreno/ir3/ir3_nir_trig.c with a custom command (wrapped by meson to capture output)
+[262/907] Generating src/freedreno/ir3/ir3_nir_imul.c with a custom command (wrapped by meson to capture output)
+[263/907] Generating src/freedreno/ir3/ir3_nir_branch_and_or_not.c with a custom command (wrapped by meson to capture output)
+[264/907] Generating src/freedreno/ir3/ir3_lexer.c with a custom command
+[265/907] Compiling C object src/c11/impl/libmesa_util_c11.a.p/time.c.o
+[266/907] Linking target src/android_stub/libhardware.so
+[267/907] Linking target src/android_stub/liblog.so
+[268/907] Linking target src/android_stub/libnativewindow.so
+[269/907] Generating src/freedreno/ir3/ir3_nir_triop_bitwise.c with a custom command (wrapped by meson to capture output)
+[270/907] Linking target src/android_stub/libsync.so
+[271/907] Compiling C object src/util/u_gralloc/lib_mesa_u_gralloc.a.p/u_gralloc_internal.c.o
+[272/907] Compiling C object src/util/u_gralloc/lib_mesa_u_gralloc.a.p/u_gralloc.c.o
+[273/907] Compiling C object src/util/u_gralloc/lib_mesa_u_gralloc.a.p/u_gralloc_fallback.c.o
+[274/907] Compiling C object src/util/u_gralloc/lib_mesa_u_gralloc.a.p/u_gralloc_cros_api.c.o
+[275/907] Compiling C object src/util/u_gralloc/lib_mesa_u_gralloc.a.p/u_gralloc_libdrm.c.o
+[276/907] Compiling C object src/util/u_gralloc/lib_mesa_u_gralloc.a.p/u_gralloc_qcom.c.o
+[277/907] Generating src/freedreno/isa/encode.h with a custom command
+[278/907] Compiling C object subprojects/libxml2-2.11.6/libxml2.so.p/xmlschemas.c.o
+[279/907] Compiling C object src/util/blake3/libblake3.a.p/blake3_dispatch.c.o
+[280/907] Generating src/freedreno/ir3/ir3_parser.[ch] with a custom command
+[281/907] Compiling C object src/util/libmesa_util_simd.a.p/streaming-load-memcpy.c.o
+[282/907] Compiling C object src/util/libmesa_util.a.p/meson-generated_.._format_srgb.c.o
+[283/907] Compiling C object src/util/blake3/libblake3.a.p/blake3.c.o
+[284/907] Compiling C object src/util/blake3/libblake3.a.p/blake3_portable.c.o
+[285/907] Compiling C object src/util/libmesa_util.a.p/anon_file.c.o
+[286/907] Compiling C object src/util/blake3/libblake3.a.p/blake3_neon.c.o
+[287/907] Compiling C object src/util/libmesa_util.a.p/bitscan.c.o
+[288/907] Compiling C object src/util/libmesa_util.a.p/build_id.c.o
+[289/907] Compiling C object src/util/libmesa_util.a.p/cnd_monotonic.c.o
+[290/907] Compiling C object src/util/libmesa_util.a.p/compress.c.o
+[291/907] Compiling C object src/util/libmesa_util.a.p/blob.c.o
+[292/907] Compiling C object src/util/libmesa_util.a.p/thread_sched.c.o
+[293/907] Compiling C object src/util/libmesa_util.a.p/crc32.c.o
+[294/907] Compiling C object src/util/libmesa_util.a.p/dag.c.o
+[295/907] Compiling C object src/util/libmesa_util.a.p/disk_cache.c.o
+[296/907] Compiling C object src/util/libmesa_util.a.p/double.c.o
+[297/907] Compiling C object src/util/libmesa_util.a.p/float8.c.o
+[298/907] Compiling C object src/util/libmesa_util.a.p/fast_idiv_by_const.c.o
+[299/907] Compiling C object src/util/libmesa_util.a.p/futex.c.o
+[300/907] Compiling C object src/util/libmesa_util.a.p/half_float.c.o
+[301/907] Compiling C object src/util/libmesa_util.a.p/fossilize_db.c.o
+[302/907] Compiling C object src/util/libmesa_util.a.p/helpers.c.o
+[303/907] Compiling C object src/util/libmesa_util.a.p/disk_cache_os.c.o
+[304/907] Compiling C object src/util/libmesa_util.a.p/lut.c.o
+[305/907] Compiling C object src/util/libmesa_util.a.p/log.c.o
+[306/907] Compiling C object src/util/libmesa_util.a.p/u_idalloc.c.o
+[307/907] Compiling C object src/util/libmesa_util.a.p/memstream.c.o
+[308/907] Compiling C object src/util/libmesa_util.a.p/mesa-blake3.c.o
+[309/907] Compiling C object src/util/libmesa_util.a.p/hash_table.c.o
+[310/907] Compiling C object src/util/libmesa_util.a.p/os_time.c.o
+[311/907] Compiling C object src/util/libmesa_util.a.p/os_file.c.o
+[312/907] Compiling C object src/util/libmesa_util.a.p/os_socket.c.o
+[313/907] Compiling C object src/util/libmesa_util.a.p/os_memory_fd.c.o
+[314/907] Compiling C object src/util/libmesa_util.a.p/os_file_notify.c.o
+[315/907] Compiling C object src/util/libmesa_util.a.p/os_misc.c.o
+[316/907] Compiling C object src/util/libmesa_util.a.p/u_process.c.o
+[317/907] Compiling C object src/util/libmesa_util.a.p/pb_slab.c.o
+[318/907] Compiling C object src/util/libmesa_util.a.p/rwlock.c.o
+[319/907] Compiling C object src/util/libmesa_util.a.p/rand_xor.c.o
+[320/907] Compiling C object src/util/libmesa_util.a.p/perf_u_trace.c.o
+[321/907] Compiling C object src/util/libmesa_util.a.p/range_minimum_query.c.o
+[322/907] Compiling C object src/util/libmesa_util.a.p/ralloc.c.o
+[323/907] Compiling C object src/util/libmesa_util.a.p/rb_tree.c.o
+[324/907] Compiling C object src/util/libmesa_util.a.p/register_allocate.c.o
+[325/907] Compiling C object src/util/libmesa_util.a.p/simple_mtx.c.o
+[326/907] Compiling C object src/util/libmesa_util.a.p/rgtc.c.o
+[327/907] Compiling C object src/util/libmesa_util.a.p/slab.c.o
+[328/907] Compiling C object src/util/libmesa_util.a.p/set.c.o
+[329/907] Compiling C++ object src/util/libmesa_util.a.p/u_qsort.cpp.o
+[330/907] Compiling C object src/util/libmesa_util.a.p/string_buffer.c.o
+[331/907] Compiling C object src/util/libmesa_util.a.p/strndup.c.o
+[332/907] Compiling C object src/util/libmesa_util.a.p/sparse_array.c.o
+[333/907] Compiling C object src/util/libmesa_util.a.p/strtod.c.o
+[334/907] Compiling C object src/util/libmesa_util.a.p/softfloat.c.o
+[335/907] Compiling C object src/util/libmesa_util.a.p/u_atomic.c.o
+[336/907] Compiling C object src/util/libmesa_util.a.p/u_call_once.c.o
+[337/907] Compiling C object src/util/libmesa_util.a.p/u_dl.c.o
+[338/907] Compiling C object src/util/libmesa_util.a.p/u_dynarray.c.o
+[339/907] Compiling C object src/util/libmesa_util.a.p/u_hash_table.c.o
+[340/907] Compiling C object src/util/libmesa_util.a.p/u_queue.c.o
+[341/907] Compiling C++ object src/util/libmesa_util.a.p/texcompress_astc_luts.cpp.o
+[342/907] Compiling C object src/util/libmesa_util.a.p/u_range_remap.c.o
+[343/907] Compiling C object src/util/libmesa_util.a.p/u_string.c.o
+[344/907] Compiling C object src/util/libmesa_util.a.p/u_shader_variant_cache.c.o
+[345/907] Compiling C object src/util/libmesa_util.a.p/u_thread.c.o
+[346/907] Compiling C++ object src/util/libmesa_util.a.p/texcompress_astc.cpp.o
+[347/907] Compiling C object src/util/libmesa_util.a.p/u_vector.c.o
+[348/907] Compiling C object src/util/libmesa_util.a.p/u_mm.c.o
+[349/907] Compiling C object src/util/libmesa_util.a.p/u_math.c.o
+[350/907] Compiling C++ object src/util/libmesa_util.a.p/texcompress_astc_luts_wrap.cpp.o
+[351/907] Compiling C object src/util/libmesa_util.a.p/u_debug_memory.c.o
+[352/907] Compiling C object src/util/libmesa_util.a.p/u_debug.c.o
+[353/907] Compiling C object src/util/libmesa_util.a.p/vl_zscan_data.c.o
+[354/907] Compiling C object src/util/libmesa_util.a.p/u_cpu_detect.c.o
+[355/907] Compiling C object src/util/libmesa_util.a.p/u_worklist.c.o
+[356/907] Compiling C object src/util/libmesa_util.a.p/vma.c.o
+[357/907] Compiling C object src/util/libmesa_util.a.p/mesa_cache_db_multipart.c.o
+[358/907] Compiling C object src/util/libmesa_util.a.p/mesa_cache_db.c.o
+[359/907] Compiling C object src/util/libmesa_util.a.p/cache_ops_aarch64.c.o
+[360/907] Compiling C object src/util/libmesa_util.a.p/u_printf.c.o
+[361/907] Compiling C object src/util/libmesa_util.a.p/format_u_format_etc.c.o
+[362/907] Compiling C object src/util/libmesa_util.a.p/format_u_format.c.o
+[363/907] Compiling C object src/util/libmesa_util.a.p/format_u_format_latc.c.o
+[364/907] Compiling C object src/util/libmesa_util.a.p/format_u_format_bptc.c.o
+[365/907] Compiling C object src/util/libmesa_util.a.p/format_u_format_other.c.o
+[366/907] Compiling C object src/util/libmesa_util.a.p/format_u_format_rgtc.c.o
+[367/907] Compiling C object src/util/libmesa_util.a.p/format_u_format_fxt1.c.o
+[368/907] Compiling C object src/util/libmesa_util.a.p/format_u_format_tests.c.o
+[369/907] Compiling C object src/util/libmesa_util.a.p/format_u_format_unpack_neon.c.o
+[370/907] Compiling C++ object src/util/libmesa_util.a.p/u_debug_stack_android.cpp.o
+[371/907] Compiling C object src/util/libmesa_util.a.p/format_u_format_s3tc.c.o
+[372/907] Compiling C object src/compiler/libcompiler.a.p/meson-generated_.._builtin_types.c.o
+[373/907] Compiling C object src/util/libmesa_util.a.p/format_u_format_yuv.c.o
+[374/907] Compiling C object src/util/libxmlconfig.a.p/xmlconfig.c.o
+[375/907] Compiling C object src/compiler/libcompiler.a.p/shader_enums.c.o
+[376/907] Compiling C object src/compiler/nir/libnir.a.p/meson-generated_.._nir_opcodes.c.o
+[377/907] Compiling C object src/util/libmesa_util.a.p/format_u_format_zs.c.o
+[378/907] Compiling C object src/compiler/nir/libnir.a.p/meson-generated_.._nir_intrinsics.c.o
+[379/907] Compiling C object src/compiler/libcompiler.a.p/glsl_types.c.o
+[380/907] Compiling C object src/compiler/nir/libnir.a.p/nir_builder.c.o
+[381/907] Compiling C object src/compiler/nir/libnir.a.p/nir_builtin_builder.c.o
+[382/907] Compiling C object src/compiler/nir/libnir.a.p/nir_convert_address_format.c.o
+[383/907] Compiling C object src/compiler/nir/libnir.a.p/nir.c.o
+[384/907] Compiling C object src/compiler/nir/libnir.a.p/nir_clone.c.o
+[385/907] Compiling C object src/compiler/nir/libnir.a.p/nir_control_flow.c.o
+[386/907] Compiling C object src/compiler/nir/libnir.a.p/nir_clip_cull_distance_io_utils.c.o
+[387/907] Compiling C object src/compiler/nir/libnir.a.p/nir_dominance.c.o
+[388/907] Compiling C object src/compiler/nir/libnir.a.p/nir_dominance_lca.c.o
+[389/907] Compiling C object src/compiler/nir/libnir.a.p/nir_divergence_analysis.c.o
+[390/907] Compiling C object src/compiler/nir/libnir.a.p/nir_deref.c.o
+[391/907] Compiling C object src/compiler/nir/libnir.a.p/nir_fixup_is_exported.c.o
+[392/907] Compiling C object src/compiler/nir/libnir.a.p/nir_functions.c.o
+[393/907] Compiling C object src/compiler/nir/libnir.a.p/nir_format_convert.c.o
+[394/907] Compiling C object src/compiler/nir/libnir.a.p/nir_from_ssa.c.o
+[395/907] Compiling C object src/compiler/nir/libnir.a.p/nir_gather_info.c.o
+[396/907] Compiling C object src/compiler/nir/libnir.a.p/nir_gather_tcs_info.c.o
+[397/907] Compiling C object src/compiler/nir/libnir.a.p/nir_gather_output_deps.c.o
+[398/907] Compiling C object src/compiler/nir/libnir.a.p/nir_gather_xfb_info.c.o
+[399/907] Compiling C object src/compiler/nir/libnir.a.p/nir_gather_types.c.o
+[400/907] Compiling C object src/compiler/nir/libnir.a.p/nir_gs_count_vertices.c.o
+[401/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_group_loads.c.o
+[402/907] Compiling C object src/compiler/nir/libnir.a.p/nir_inline_sysval.c.o
+[403/907] Compiling C object src/compiler/nir/libnir.a.p/nir_inline_uniforms.c.o
+[404/907] Compiling C object src/compiler/nir/libnir.a.p/nir_io_add_xfb_info.c.o
+[405/907] Compiling C object src/compiler/nir/libnir.a.p/nir_instr_set.c.o
+[406/907] Compiling C object src/compiler/nir/libnir.a.p/nir_legacy.c.o
+[407/907] Compiling C object src/compiler/nir/libnir.a.p/nir_liveness.c.o
+[408/907] Compiling C object src/compiler/nir/libnir.a.p/nir_linking_helpers.c.o
+[409/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_alu.c.o
+[410/907] Compiling C object src/compiler/nir/libnir.a.p/nir_loop_analyze.c.o
+[411/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_abort.c.o
+[412/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_amul.c.o
+[413/907] Compiling C object src/compiler/nir/libnir.a.p/meson-generated_.._nir_constant_expressions.c.o
+[414/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_alu_width.c.o
+[415/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_alpha.c.o
+[416/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_bitmap.c.o
+[417/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_array_deref_of_vec.c.o
+[418/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_atomics_to_ssbo.c.o
+[419/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_bool_to_float.c.o
+[420/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_bool_to_int32.c.o
+[421/907] Compiling C object src/util/libmesa_util.a.p/meson-generated_.._format_u_format_table.c.o
+[422/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_blend.c.o
+[423/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_calls_to_builtins.c.o
+[424/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_clamp_color_outputs.c.o
+[425/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_cl_images.c.o
+[426/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_clip_disable.c.o
+[427/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_clip.c.o
+[428/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_clip_halfz.c.o
+[429/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_continue_constructs.c.o
+[430/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_const_arrays_to_uniforms.c.o
+[431/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_convert_alu_types.c.o
+[432/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_variable_initializers.c.o
+[433/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_discard_if.c.o
+[434/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_cooperative_matrix.c.o
+[435/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_double_ops.c.o
+[436/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_flatshade.c.o
+[437/907] Generating src/compiler/nir/nir_opt_algebraic with a custom command
+[438/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_fb_read.c.o
+[439/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_explicit_io.c.o
+[440/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_flrp.c.o
+[441/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_floats.c.o
+[442/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_fragcoord_wtrans.c.o
+[443/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_frag_coord_to_pixel_coord.c.o
+[444/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_fp16_conv.c.o
+[445/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_global_vars_to_local.c.o
+[446/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_fragcolor.c.o
+[447/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_frexp.c.o
+[448/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_gs_intrinsics.c.o
+[449/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_halt_to_return.c.o
+[450/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_goto_ifs.c.o
+[451/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_load_const_to_scalar.c.o
+[452/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_helper_writes.c.o
+[453/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_idiv.c.o
+[454/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_image.c.o
+[455/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_input_attachments.c.o
+[456/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_image_atomics_to_global.c.o
+[457/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_locals_to_regs.c.o
+[458/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_indirect_derefs_to_if_else_trees.c.o
+[459/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_interpolation.c.o
+[460/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_int_to_float.c.o
+[461/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_io_array_vars_to_elements.c.o
+[462/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_int64.c.o
+[463/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_io_vars_to_temporaries.c.o
+[464/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_io_indirect_loads.c.o
+[465/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_io_vars_to_scalar.c.o
+[466/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_io_to_scalar.c.o
+[467/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_multiview.c.o
+[468/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_is_helper_invocation.c.o
+[469/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_io.c.o
+[470/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_mediump.c.o
+[471/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_memcpy.c.o
+[472/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_non_uniform_access.c.o
+[473/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_memory_model.c.o
+[474/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_packing.c.o
+[475/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_passthrough_edgeflags.c.o
+[476/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_mem_access_bit_sizes.c.o
+[477/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_patch_vertices.c.o
+[478/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_pntc_ytransform.c.o
+[479/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_phis_to_scalar.c.o
+[480/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_poly_line_smooth.c.o
+[481/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_point_size.c.o
+[482/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_point_smooth.c.o
+[483/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_reg_intrinsics_to_ssa.c.o
+[484/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_printf.c.o
+[485/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_robust_access.c.o
+[486/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_readonly_images_to_tex.c.o
+[487/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_returns.c.o
+[488/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_sample_shading.c.o
+[489/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_scratch.c.o
+[490/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_samplers.c.o
+[491/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_scratch_to_var.c.o
+[492/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_single_sampled.c.o
+[493/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_ssbo.c.o
+[494/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_system_values.c.o
+[495/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_task_shader.c.o
+[496/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_terminate_to_demote.c.o
+[497/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_subgroups.c.o
+[498/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_tess_coord_z.c.o
+[499/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_shader_calls.c.o
+[500/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_tex_shadow.c.o
+[501/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_texcoord_replace.c.o
+[502/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_undef_to_zero.c.o
+[503/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_texcoord_replace_late.c.o
+[504/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_two_sided_color.c.o
+[505/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_vec3_to_vec4.c.o
+[506/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_var_copies.c.o
+[507/907] Compiling C object src/compiler/nir/libnir.a.p/meson-generated_.._nir_opt_algebraic.c.o
+[508/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_vars_to_ssa.c.o
+[509/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_vec_to_regs.c.o
+[510/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_view_index_to_device_index.c.o
+[511/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_tex.c.o
+[512/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_viewport_transform.c.o
+[513/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_wrmasks.c.o
+[514/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_wpos_center.c.o
+[515/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_wpos_ytransform.c.o
+[516/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_xfb_to_stores.c.o
+[517/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_bit_size.c.o
+[518/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_sysvals_to_varyings.c.o
+[519/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_uniforms_to_ubo.c.o
+[520/907] Compiling C object src/compiler/nir/libnir.a.p/nir_metadata.c.o
+[521/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_ubo_vec4.c.o
+[522/907] Compiling C object src/compiler/nir/libnir.a.p/nir_move_vec_src_uses_to_dest.c.o
+[523/907] Compiling C object src/compiler/nir/libnir.a.p/nir_mod_analysis.c.o
+[524/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_workgroup_size.c.o
+[525/907] Compiling C object src/compiler/nir/libnir.a.p/nir_normalize_sin_cos.c.o
+[526/907] Compiling C object src/compiler/nir/libnir.a.p/nir_normalize_cubemap_coords.c.o
+[527/907] Compiling C object src/compiler/nir/libnir.a.p/nir_move_output_stores_to_end.c.o
+[528/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_barriers.c.o
+[529/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_access.c.o
+[530/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_clip_cull_const.c.o
+[531/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_call.c.o
+[532/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_barycentric.c.o
+[533/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_combine_stores.c.o
+[534/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_comparison_pre.c.o
+[535/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_cse.c.o
+[536/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_constant_folding.c.o
+[537/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_copy_propagate.c.o
+[538/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_dce.c.o
+[539/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_copy_prop_vars.c.o
+[540/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_dead_cf.c.o
+[541/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_fp_math_ctrl.c.o
+[542/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_fragdepth.c.o
+[543/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_frag_coord_to_pixel_coord.c.o
+[544/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_dead_write_vars.c.o
+[545/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_idiv_const.c.o
+[546/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_gcm.c.o
+[547/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_find_array_copies.c.o
+[548/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_generate_bfi.c.o
+[549/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_licm.c.o
+[550/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_load_skip_helpers.c.o
+[551/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_if.c.o
+[552/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_large_constants.c.o
+[553/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_move.c.o
+[554/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_loop.c.o
+[555/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_loop_unroll.c.o
+[556/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_memcpy.c.o
+[557/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_intrinsics.c.o
+[558/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_move_discards_to_top.c.o
+[559/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_move_to_top.c.o
+[560/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_mqsad.c.o
+[561/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_offsets.c.o
+[562/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_non_uniform_access.c.o
+[563/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_phi_precision.c.o
+[564/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_peephole_select.c.o
+[565/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_load_store_vectorize.c.o
+[566/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_phi_to_bool.c.o
+[567/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_preamble.c.o
+[568/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_reassociate_bfi.c.o
+[569/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_reassociate.c.o
+[570/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_ray_queries.c.o
+[571/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_rematerialize_compares.c.o
+[572/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_sink.c.o
+[573/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_remove_phis.c.o
+[574/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_scalar_array_vars_to_vec.c.o
+[575/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_shrink_stores.c.o
+[576/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_shrink_vectors.c.o
+[577/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_uadd_carry.c.o
+[578/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_undef.c.o
+[579/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_uniform_atomics.c.o
+[580/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_uub.c.o
+[581/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_uniform_subgroup.c.o
+[582/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_shared_vars_to_subgroup.c.o
+[583/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_vectorize_io.c.o
+[584/907] Compiling C object src/compiler/nir/libnir.a.p/nir_passthrough_tcs.c.o
+[585/907] Compiling C object src/compiler/nir/libnir.a.p/nir_phi_builder.c.o
+[586/907] Compiling C object src/compiler/nir/libnir.a.p/nir_propagate_invariant.c.o
+[587/907] Compiling C object src/compiler/nir/libnir.a.p/nir_passthrough_gs.c.o
+[588/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_vectorize_io_vars.c.o
+[589/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_vectorize.c.o
+[590/907] Compiling C object src/compiler/nir/libnir.a.p/nir_recompute_io_bases.c.o
+[591/907] Compiling C object src/compiler/nir/libnir.a.p/nir_print.c.o
+[592/907] Compiling C object src/compiler/nir/libnir.a.p/nir_remove_outputs.c.o
+[593/907] Compiling C object src/compiler/nir/libnir.a.p/nir_remove_dead_variables.c.o
+[594/907] Compiling C object src/compiler/nir/libnir.a.p/nir_remove_tex_shadow.c.o
+[595/907] Compiling C object src/compiler/nir/libnir.a.p/nir_range_analysis.c.o
+[596/907] Compiling C object src/compiler/nir/libnir.a.p/nir_scale_fdiv.c.o
+[597/907] Compiling C object src/compiler/nir/libnir.a.p/nir_repair_ssa.c.o
+[598/907] Compiling C object src/compiler/nir/libnir.a.p/nir_separate_merged_clip_cull_io.c.o
+[599/907] Compiling C object src/compiler/nir/libnir.a.p/nir_shader_bisect.c.o
+[600/907] Compiling C object src/compiler/nir/libnir.a.p/nir_search.c.o
+[601/907] Compiling C object src/compiler/nir/libnir.a.p/nir_schedule.c.o
+[602/907] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_varyings.c.o
+[603/907] Compiling C object src/compiler/nir/libnir.a.p/nir_serialize.c.o
+[604/907] Compiling C object src/compiler/nir/libnir.a.p/nir_split_var_copies.c.o
+[605/907] Compiling C object src/compiler/nir/libnir.a.p/nir_sweep.c.o
+[606/907] Compiling C object src/compiler/nir/libnir.a.p/nir_split_conversions.c.o
+[607/907] Compiling C object src/compiler/nir/libnir.a.p/nir_split_per_member_structs.c.o
+[608/907] Compiling C object src/compiler/nir/libnir.a.p/nir_to_lcssa.c.o
+[609/907] Compiling C object src/compiler/nir/libnir.a.p/nir_split_64bit_vec3_and_vec4.c.o
+[610/907] Compiling C object src/compiler/nir/libnir.a.p/nir_use_dominance.c.o
+[611/907] Compiling C object src/compiler/nir/libnir.a.p/nir_validate.c.o
+[612/907] Compiling C object src/compiler/nir/libnir.a.p/nir_worklist.c.o
+[613/907] Compiling C object src/compiler/nir/libnir.a.p/nir_trivialize_registers.c.o
+[614/907] Compiling C object src/compiler/nir/libnir.a.p/nir_split_vars.c.o
+[615/907] Compiling C object src/compiler/spirv/libvtn.a.p/meson-generated_.._spirv_info.c.o
+[616/907] Compiling C object src/compiler/nir/libnir.a.p/nir_unlower_io_to_vars.c.o
+[617/907] Compiling C object src/compiler/spirv/libvtn.a.p/meson-generated_.._vtn_gather_types.c.o
+[618/907] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_atomics.c.o
+[619/907] Compiling C object src/compiler/spirv/libvtn.a.p/gl_spirv.c.o
+[620/907] Compiling C object src/compiler/spirv/libvtn.a.p/vtn_amd.c.o
+[621/907] Compiling C object src/compiler/spirv/libvtn.a.p/vtn_alu.c.o
+[622/907] Compiling C object src/compiler/spirv/libvtn.a.p/vtn_cmat.c.o
+[623/907] Compiling C object src/compiler/spirv/libvtn.a.p/vtn_debug.c.o
+[624/907] Compiling C object src/compiler/spirv/libvtn.a.p/vtn_cfg.c.o
+[625/907] Compiling C object src/compiler/spirv/libvtn.a.p/vtn_constants.c.o
+[626/907] Compiling C object src/compiler/spirv/libvtn.a.p/vtn_subgroup.c.o
+[627/907] Compiling C object src/compiler/isaspec/libisaspec.a.p/isaspec.c.o
+[628/907] Compiling C object src/compiler/spirv/libvtn.a.p/vtn_glsl450.c.o
+[629/907] Compiling C object src/compiler/spirv/libvtn.a.p/vtn_structured_cfg.c.o
+[630/907] Compiling C object src/compiler/spirv/libvtn.a.p/vtn_opencl.c.o
+[631/907] Compiling C object src/vulkan/util/libvulkan_util.a.p/meson-generated_.._vk_extensions.c.o
+[632/907] Compiling C object src/vulkan/util/libvulkan_util.a.p/vk_format.c.o
+[633/907] Compiling C object src/vulkan/util/libvulkan_util.a.p/vk_alloc.c.o
+[634/907] Compiling C object src/vulkan/util/libvulkan_util.a.p/vk_util.c.o
+[635/907] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/meson-generated_.._vk_cmd_enqueue_entrypoints.c.o
+[636/907] Compiling C object src/compiler/spirv/libvtn.a.p/spirv_to_nir.c.o
+[637/907] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/meson-generated_.._vk_common_entrypoints.c.o
+[638/907] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/meson-generated_.._vk_format_info.c.o
+[639/907] Compiling C object src/vulkan/util/libvulkan_util.a.p/meson-generated_.._vk_dispatch_table.c.o
+[640/907] Compiling C object src/compiler/spirv/libvtn.a.p/vtn_variables.c.o
+[641/907] Compiling C object src/vulkan/util/libvulkan_util.a.p/meson-generated_.._vk_enum_to_str.c.o
+[642/907] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/meson-generated_.._vk_dispatch_trampolines.c.o
+[643/907] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/meson-generated_.._vk_synchronization_helpers.c.o
+[644/907] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/meson-generated_.._vk_physical_device_spirv_caps.c.o
+[645/907] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/rmv_vk_rmv_common.c.o
+[646/907] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_blend.c.o
+[647/907] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_buffer.c.o
+[648/907] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_buffer_view.c.o
+[649/907] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/rmv_vk_rmv_exporter.c.o
+[650/907] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_cmd_copy.c.o
+[651/907] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_cmd_enqueue.c.o
+[652/907] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/meson-generated_.._vk_physical_device_properties.c.o
+[653/907] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_command_pool.c.o
+[654/907] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_deferred_operation.c.o
+[655/907] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_debug_report.c.o
+[656/907] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_command_buffer.c.o
+[657/907] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_descriptor_set_layout.c.o
+[658/907] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_debug_utils.c.o
+[659/907] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_descriptors.c.o
+[660/907] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_descriptor_update_template.c.o
+[661/907] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_device_memory.c.o
+[662/907] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_device_generated_commands.c.o
+[663/907] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_device.c.o
+[664/907] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_framebuffer.c.o
+[665/907] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_fence.c.o
+[666/907] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_log.c.o
+[667/907] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_frame_pacer.c.o
+[668/907] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_memory.c.o
+[669/907] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_image.c.o
+[670/907] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_meta_object_list.c.o
+[671/907] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_pipeline_layout.c.o
+[672/907] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_physical_device.c.o
+[673/907] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_object.c.o
+[674/907] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_query_pool.c.o
+[675/907] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/meson-generated_.._vk_cmd_queue.c.o
+[676/907] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_sampler.c.o
+[677/907] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_standard_sample_locations.c.o
+[678/907] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_graphics_state.c.o
+[679/907] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_queue.c.o
+[680/907] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_render_pass.c.o
+[681/907] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_sync_binary.c.o
+[682/907] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_semaphore.c.o
+[683/907] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_sync.c.o
+[684/907] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_sync_dummy.c.o
+[685/907] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_sync_timeline.c.o
+[686/907] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_ycbcr_conversion.c.o
+[687/907] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_synchronization.c.o
+[688/907] Compiling C object src/vulkan/runtime/libvulkan_runtime.a.p/vk_meta.c.o
+[689/907] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_android.c.o
+[690/907] Compiling C object src/vulkan/runtime/libvulkan_runtime.a.p/vk_meta_clear.c.o
+[691/907] Compiling C object src/vulkan/runtime/libvulkan_runtime.a.p/vk_meta_blit_resolve.c.o
+[692/907] Compiling C object src/vulkan/runtime/libvulkan_runtime.a.p/vk_meta_draw_rects.c.o
+[693/907] Compiling C object src/vulkan/runtime/libvulkan_runtime.a.p/vk_nir_convert_ycbcr.c.o
+[694/907] Compiling C object src/vulkan/runtime/libvulkan_runtime.a.p/vk_nir.c.o
+[695/907] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_video.c.o
+[696/907] Compiling C object src/vulkan/runtime/libvulkan_runtime.a.p/vk_nir_lower_descriptor_heaps.c.o
+[697/907] Compiling C object src/vulkan/runtime/libvulkan_runtime.a.p/vk_pipeline_cache.c.o
+[698/907] Compiling C object src/vulkan/runtime/libvulkan_runtime.a.p/vk_shader_module.c.o
+[699/907] Compiling C object src/vulkan/runtime/libvulkan_runtime.a.p/vk_shader.c.o
+[700/907] Compiling C object src/vulkan/runtime/libvulkan_runtime.a.p/vk_meta_copy_fill_update.c.o
+[701/907] Compiling C object src/vulkan/runtime/libvulkan_runtime.a.p/vk_pipeline.c.o
+[702/907] Compiling C object src/vulkan/runtime/libvulkan_runtime.a.p/vk_texcompress_astc.c.o
+[703/907] Compiling C object src/vulkan/wsi/libvulkan_wsi.a.p/meson-generated_.._wsi_common_entrypoints.c.o
+[704/907] Compiling C object src/vulkan/runtime/libvulkan_instance.a.p/vk_instance.c.o
+[705/907] Linking target subprojects/libarchive-3.7.2/libarchive/libarchive.so
+[706/907] Compiling C object src/vulkan/runtime/libvulkan_runtime.a.p/vk_acceleration_structure.c.o
+[707/907] Compiling C object subprojects/libarchive-3.7.2/libarchive_fe/liblibarchive_fe.a.p/err.c.o
+[708/907] Compiling C object src/vulkan/wsi/libvulkan_wsi.a.p/wsi_common_headless.c.o
+[709/907] Compiling C object subprojects/libarchive-3.7.2/libarchive_fe/liblibarchive_fe.a.p/line_reader.c.o
+[710/907] Compiling C object src/vulkan/runtime/libvulkan_runtime.a.p/vk_texcompress_etc2.c.o
+[711/907] Linking target subprojects/libxml2-2.11.6/libxml2.so
+[712/907] Compiling C object src/freedreno/common/libfreedreno_common.a.p/freedreno_uuid.c.o
+[713/907] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/meson-generated_.._vk_physical_device_features.c.o
+[714/907] Compiling C object subprojects/libarchive-3.7.2/libarchive_fe/liblibarchive_fe.a.p/passphrase.c.o
+[715/907] Compiling C object src/freedreno/common/libfreedreno_common.a.p/freedreno_rd_output.c.o
+[716/907] Compiling C object src/freedreno/common/libfreedreno_common.a.p/freedreno_dev_info.c.o
+[717/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/meson-generated_.._ir3_nir_branch_and_or_not.c.o
+[718/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/meson-generated_.._ir3_nir_imul.c.o
+[719/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/meson-generated_.._ir3_nir_trig.c.o
+[720/907] Compiling C object src/freedreno/isa/libir3decode.a.p/meson-generated_.._ir3-isa.c.o
+[721/907] Compiling C object src/vulkan/wsi/libvulkan_wsi.a.p/wsi_common.c.o
+[722/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/meson-generated_.._ir3_nir_triop_bitwise.c.o
+[723/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/disasm-a3xx.c.o
+[724/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/meson-generated_.._ir3_lexer.c.o
+[725/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/meson-generated_.._ir3_parser.c.o
+[726/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3.c.o
+[727/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_a4xx.c.o
+[728/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_alias.c.o
+[729/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_array_to_ssa.c.o
+[730/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/meson-generated_.._.._isa_ir3-isa.c.o
+[731/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_a6xx.c.o
+[732/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_assembler.c.o
+[733/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_cf.c.o
+[734/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_cp.c.o
+[735/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_compiler.c.o
+[736/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_context.c.o
+[737/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_dce.c.o
+[738/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_cse.c.o
+[739/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_dominance.c.o
+[740/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_delay.c.o
+[741/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_legalize_relative.c.o
+[742/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_liveness.c.o
+[743/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_image.c.o
+[744/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_lower_copies_validate.c.o
+[745/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_lower_shared_phi.c.o
+[746/907] Compiling C++ object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_disk_cache.cpp.o
+[747/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_lower_parallelcopy.c.o
+[748/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_lower_spill.c.o
+[749/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_merge_regs.c.o
+[750/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_legalize.c.o
+[751/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_lower_subgroups.c.o
+[752/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_compiler_nir.c.o
+[753/907] Compiling C object src/freedreno/isa/libir3encode.a.p/encode.c.o
+[754/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_nir_lower_64b.c.o
+[755/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_nir_analyze_ubo_ranges.c.o
+[756/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_nir_lower_driver_params_to_ubo.c.o
+[757/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_nir_lower_push_consts_to_preamble.c.o
+[758/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_nir_lower_shading_rate.c.o
+[759/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_nir_lower_load_barycentric_at_offset.c.o
+[760/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_nir_lower_load_sample_pos.c.o
+[761/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_nir.c.o
+[762/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_nir_lower_tex_prefetch.c.o
+[763/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_nir_lower_io_offsets.c.o
+[764/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_nir_lower_tess.c.o
+[765/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_opt_predicates.c.o
+[766/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_nir_lower_layer_id.c.o
+[767/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_print.c.o
+[768/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_postsched.c.o
+[769/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_nir_opt_preamble.c.o
+[770/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_preamble.c.o
+[771/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_ra_predicates.c.o
+[772/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_ra_validate.c.o
+[773/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_remove_unreachable.c.o
+[774/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_reconvergence.c.o
+[775/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_shader_bisect.c.o
+[776/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_shared_folding.c.o
+[777/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_rpt.c.o
+[778/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_ra.c.o
+[779/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_sched.c.o
+[780/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_validate.c.o
+[781/907] Compiling C object src/freedreno/fdl/libfreedreno_layout.a.p/fd5_layout.c.o
+[782/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_shader.c.o
+[783/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_shared_ra.c.o
+[784/907] Compiling C object src/freedreno/fdl/libfreedreno_layout.a.p/fd6_format_table.c.o
+[785/907] Compiling C object src/freedreno/fdl/libfreedreno_layout.a.p/freedreno_layout.c.o
+[786/907] Compiling C object src/freedreno/fdl/libfreedreno_layout.a.p/freedreno_lrz_layout.c.o
+[787/907] Compiling C object src/freedreno/perfcntrs/libfreedreno_perfcntrs.a.p/fd2_perfcntr.c.o
+[788/907] Compiling C object src/freedreno/fdl/libfreedreno_layout.a.p/fd6_layout.c.o
+[789/907] Compiling C object src/freedreno/perfcntrs/libfreedreno_perfcntrs.a.p/fd5_perfcntr.c.o
+[790/907] Compiling C object src/freedreno/perfcntrs/libfreedreno_perfcntrs.a.p/fd8_perfcntr.c.o
+[791/907] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_spill.c.o
+[792/907] Compiling C object src/freedreno/perfcntrs/libfreedreno_perfcntrs.a.p/fd6_perfcntr.c.o
+[793/907] Compiling C object src/freedreno/perfcntrs/libfreedreno_perfcntrs.a.p/freedreno_dt.c.o
+[794/907] Compiling C object src/freedreno/perfcntrs/libfreedreno_perfcntrs.a.p/fd7_perfcntr.c.o
+[795/907] Compiling C++ object src/freedreno/fdl/libfreedreno_layout.a.p/fd6_view.cc.o
+[796/907] Compiling C object src/freedreno/perfcntrs/libfreedreno_perfcntrs.a.p/freedreno_perfcntr.c.o
+[797/907] Generating src/freedreno/vulkan/tu_drirc with a custom command
+[798/907] Generating src/freedreno/vulkan/bvh/header.spv.h with a custom command
+[799/907] Generating src/freedreno/vulkan/float32_spv.h with a custom command
+[800/907] Generating src/freedreno/vulkan/bvh/encode.spv.h with a custom command
+[801/907] Linking static target src/c11/impl/libmesa_util_c11.a
+[802/907] Generating symbol file src/android_stub/libhardware.so.p/libhardware.so.symbols
+[803/907] Generating src/freedreno/vulkan/float64_spv.h with a custom command
+[804/907] Generating src/freedreno/vulkan/bvh/copy.spv.h with a custom command
+[805/907] Generating src/freedreno/vulkan/tu_entrypoints with a custom command
+[806/907] Linking static target src/util/u_gralloc/lib_mesa_u_gralloc.a
+[807/907] Linking static target src/util/blake3/libblake3.a
+[808/907] Linking static target src/util/libmesa_util_simd.a
+[809/907] Generating src/freedreno/vulkan/tu_tracepoints.[ch] with a custom command
+[810/907] Linking static target src/util/libxmlconfig.a
+[811/907] Linking static target src/util/libmesa_util.a
+[812/907] Generating symbol file src/android_stub/libsync.so.p/libsync.so.symbols
+[813/907] Generating symbol file src/android_stub/liblog.so.p/liblog.so.symbols
+[814/907] Linking static target src/compiler/spirv/libvtn.a
+[815/907] Linking static target src/compiler/libcompiler.a
+[816/907] Linking static target src/vulkan/util/libvulkan_util.a
+[817/907] Generating symbol file src/android_stub/libnativewindow.so.p/libnativewindow.so.symbols
+[818/907] Linking static target src/compiler/isaspec/libisaspec.a
+[819/907] Compiling C++ object src/freedreno/fdl/libfreedreno_layout.a.p/fd6_tiled_memcpy.cc.o
+[820/907] Linking static target src/compiler/nir/libnir.a
+[821/907] Linking static target src/vulkan/runtime/libvulkan_runtime.a
+[822/907] Linking static target src/vulkan/runtime/libvulkan_lite_runtime.a
+[823/907] Linking static target src/vulkan/runtime/libvulkan_instance.a
+[824/907] Linking static target subprojects/libarchive-3.7.2/libarchive_fe/liblibarchive_fe.a
+[825/907] Linking static target src/vulkan/wsi/libvulkan_wsi.a
+[826/907] Compiling C object subprojects/libarchive-3.7.2/cat/bsdcat.p/bsdcat.c.o
+[827/907] Compiling C object subprojects/libarchive-3.7.2/cat/bsdcat.p/cmdline.c.o
+[828/907] Generating symbol file subprojects/libarchive-3.7.2/libarchive/libarchive.so.p/libarchive.so.symbols
+[829/907] Compiling C object subprojects/libarchive-3.7.2/cpio/bsdcpio.p/cmdline.c.o
+[830/907] Compiling C object subprojects/libarchive-3.7.2/tar/bsdtar.p/cmdline.c.o
+[831/907] Compiling C object subprojects/libarchive-3.7.2/tar/bsdtar.p/bsdtar.c.o
+[832/907] Compiling C object subprojects/libarchive-3.7.2/tar/bsdtar.p/creation_set.c.o
+[833/907] Compiling C object subprojects/libarchive-3.7.2/tar/bsdtar.p/read.c.o
+[834/907] Compiling C object subprojects/libarchive-3.7.2/cpio/bsdcpio.p/cpio.c.o
+[835/907] Compiling C object subprojects/libarchive-3.7.2/tar/bsdtar.p/subst.c.o
+[836/907] Linking static target src/freedreno/common/libfreedreno_common.a
+[837/907] Linking static target src/freedreno/isa/libir3decode.a
+[838/907] Linking static target src/freedreno/isa/libir3encode.a
+[839/907] Linking static target src/freedreno/ir3/libfreedreno_ir3.a
+[840/907] Compiling C object subprojects/libarchive-3.7.2/tar/bsdtar.p/util.c.o
+[841/907] Generating symbol file subprojects/libxml2-2.11.6/libxml2.so.p/libxml2.so.symbols
+[842/907] Compiling C object subprojects/libarchive-3.7.2/tar/bsdtar.p/write.c.o
+[843/907] Linking static target src/freedreno/fdl/libfreedreno_layout.a
+[844/907] Compiling C object subprojects/libxml2-2.11.6/testdict.p/testdict.c.o
+[845/907] Compiling C object src/freedreno/fdl/fd5_layout.p/fd5_layout_test.c.o
+[846/907] Compiling C object src/freedreno/ir3/ir3_disasm.p/tests_disasm.c.o
+[847/907] Compiling C object src/freedreno/fdl/fd5_layout.p/fd_layout_test.c.o
+[848/907] Compiling C object subprojects/libxml2-2.11.6/xmllint.p/xmllint.c.o
+[849/907] Linking static target src/freedreno/perfcntrs/libfreedreno_perfcntrs.a
+[850/907] Compiling C object src/freedreno/vulkan/libvulkan_freedreno.so.p/meson-generated_.._tu_drirc.c.o
+[851/907] Compiling C object src/freedreno/ir3/ir3_delay_test.p/tests_delay.c.o
+[852/907] Compiling C object src/freedreno/ir3/ir3_disasm.p/meson-generated_.._.._isa_ir3-isa.c.o
+[853/907] Compiling C object src/freedreno/fdl/fd6_layout.p/fd6_layout_test.c.o
+[854/907] Compiling C object src/freedreno/fdl/fd6_layout.p/fd_layout_test.c.o
+[855/907] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.so.p/meson-generated_.._tu_entrypoints.cc.o
+[856/907] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.so.p/layers_tu_rmv_layer.cc.o
+[857/907] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.so.p/meson-generated_.._tu_tracepoints.cc.o
+[858/907] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.so.p/tu_buffer.cc.o
+[859/907] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.so.p/tu_acceleration_structure.cc.o
+[860/907] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.so.p/tu_buffer_view.cc.o
+[861/907] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.so.p/tu_autotune.cc.o
+[862/907] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.so.p/tu_cs_breadcrumbs.cc.o
+[863/907] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.so.p/tu_device.cc.o
+[864/907] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.so.p/tu_cs.cc.o
+[865/907] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.so.p/tu_dynamic_rendering.cc.o
+[866/907] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.so.p/tu_descriptor_set.cc.o
+[867/907] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.so.p/tu_formats.cc.o
+[868/907] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.so.p/tu_event.cc.o
+[869/907] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.so.p/tu_image.cc.o
+[870/907] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.so.p/tu_knl.cc.o
+[871/907] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.so.p/tu_nir_lower_demote_samples.cc.o
+[872/907] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.so.p/tu_lrz.cc.o
+[873/907] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.so.p/tu_nir_lower_multiview.cc.o
+[874/907] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.so.p/tu_nir_lower_ray_query.cc.o
+[875/907] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.so.p/tu_pass.cc.o
+[876/907] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.so.p/tu_clear_blit.cc.o
+[877/907] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.so.p/tu_sampler.cc.o
+[878/907] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.so.p/tu_queue.cc.o
+[879/907] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.so.p/tu_rmv.cc.o
+[880/907] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.so.p/tu_suballoc.cc.o
+[881/907] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.so.p/tu_tile_config.cc.o
+[882/907] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.so.p/tu_query_pool.cc.o
+[883/907] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.so.p/tu_subsampled_image.cc.o
+[884/907] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.so.p/tu_pipeline.cc.o
+[885/907] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.so.p/tu_shader.cc.o
+[886/907] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.so.p/tu_cmd_buffer.cc.o
+../../mesa/src/freedreno/vulkan/tu_cmd_buffer.cc:2506:15: warning: Deprecated reg builder [-W#pragma-messages]
+ 2506 |          case REG_A7XX_SP_CHICKEN_BITS_2:
+      |               ^
+src/freedreno/registers/adreno/a6xx.xml.h:13423:39: note: expanded from macro 'REG_A7XX_SP_CHICKEN_BITS_2'
+ 13423 | #define REG_A7XX_SP_CHICKEN_BITS_2                              __FD_DEPRECATED 0x0000ae09
+       |                                                                 ^
+src/freedreno/registers/adreno/adreno-pm4-pack.xml.h:22:25: note: expanded from macro '__FD_DEPRECATED'
+   22 | #define __FD_DEPRECATED _Pragma ("GCC warning \"Deprecated reg builder\"")
+      |                         ^
+<scratch space>:47:6: note: expanded from here
+   47 |  GCC warning "Deprecated reg builder"
+      |      ^
+1 warning generated.
+[887/907] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.so.p/tu5_formats.cc.o
+[888/907] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.so.p/tu_window_bg.cc.o
+[889/907] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.so.p/tu_util.cc.o
+[890/907] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.so.p/tu5_views.cc.o
+[891/907] Linking target subprojects/libarchive-3.7.2/cat/bsdcat
+[892/907] Linking target subprojects/libarchive-3.7.2/cpio/bsdcpio
+[893/907] Linking target subprojects/libarchive-3.7.2/tar/bsdtar
+[894/907] Linking target subprojects/libxml2-2.11.6/xmllint
+[895/907] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.so.p/tu5_clear_blit.cc.o
+[896/907] Linking target subprojects/libxml2-2.11.6/testdict
+[897/907] Linking target src/freedreno/ir3/ir3_disasm
+[898/907] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.so.p/tu5_cmd.cc.o
+[899/907] Linking target src/freedreno/ir3/ir3_delay_test
+[900/907] Linking target src/freedreno/fdl/fd5_layout
+[901/907] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.so.p/tu5_pipeline.cc.o
+[902/907] Linking target src/freedreno/fdl/fd6_layout
+[903/907] Generating src/freedreno/vulkan/freedreno_icd with a custom command
+[904/907] Generating src/freedreno/vulkan/freedreno_devenv_icd with a custom command
+[905/907] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.so.p/tu5_shader.cc.o
+[906/907] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.so.p/tu_knl_kgsl.cc.o
+[907/907] Linking target src/freedreno/vulkan/libvulkan_freedreno.so
+  0x000000000000001d (RUNPATH)         Library runpath: [$ORIGIN/../../android_stub]
+  0x0000000000000001 (NEEDED)          Shared library: [libhardware.so]
+  0x0000000000000001 (NEEDED)          Shared library: [liblog.so]
+  0x0000000000000001 (NEEDED)          Shared library: [libnativewindow.so]
+  0x0000000000000001 (NEEDED)          Shared library: [libsync.so]
+  0x0000000000000001 (NEEDED)          Shared library: [libm.so]
+  0x0000000000000001 (NEEDED)          Shared library: [libz.so]
+  0x0000000000000001 (NEEDED)          Shared library: [libdl.so]
+  0x0000000000000001 (NEEDED)          Shared library: [libc.so]
+  0x000000000000000e (SONAME)          Library soname: [libvulkan_freedreno.so]
+0000000000dd2fc0 D HMI
