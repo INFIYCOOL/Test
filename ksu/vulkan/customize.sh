@@ -31,6 +31,12 @@ HW="$MODPATH/system/vendor/lib64/hw"
 mv "$HW/vulkan.turnip.so" "$HW/$TARGET" || abort "! Could not rename the driver"
 ui_print "- Replaces /vendor/lib64/hw/$TARGET (Vulkan only, OpenGL unchanged)"
 
+# KernelSU 3.0 and newer leave module files unmounted without a metamodule
+if [ "$KSU" = true ] && [ ! -e /data/adb/metamodule ]; then
+  ui_print "! No metamodule found. On KernelSU 3.0 or newer the driver is NOT applied"
+  ui_print "! without one: install meta-overlayfs (or similar), reboot, flash this again."
+fi
+
 set_perm_recursive "$MODPATH" 0 0 0755 0644
 
 # Give each file and folder the same SELinux label as the ROM's own copy

@@ -17,6 +17,12 @@ for l in @NEEDED@; do
   [ -n "$found" ] || abort "! This ROM has no copy of $l"
 done
 
+# KernelSU 3.0 and newer leave module files unmounted without a metamodule
+if [ "$KSU" = true ] && [ ! -e /data/adb/metamodule ]; then
+  ui_print "! No metamodule found. On KernelSU 3.0 or newer the driver is NOT applied"
+  ui_print "! without one: install meta-overlayfs (or similar), reboot, flash this again."
+fi
+
 set_perm_recursive "$MODPATH" 0 0 0755 0644
 
 # Folders take the ROM's label; the libraries must be loadable by apps

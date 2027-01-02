@@ -7,6 +7,9 @@ mkdir -p "$3"
 out=$(cd "$3" && pwd)
 TOOL=$ndk/toolchains/llvm/prebuilt/linux-x86_64/bin
 
+# fixes queued for Mesa 26.3.4
+(cd "$src" && git apply --whitespace=nowarn "$here/../patches/mesa-26.3.4-fixes.patch")
+
 bash "$here/cross.sh" "$ndk" /bin/false "$out/cross.ini"
 meson setup "$out/build" "$src" --cross-file "$out/cross.ini" \
   -Dbuildtype=release -Dplatforms=android -Dplatform-sdk-version=29 \

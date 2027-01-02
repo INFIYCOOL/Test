@@ -27,15 +27,31 @@ boot never completes, it switches itself off and reboots.
   needs. Code that expects wide sub-groups runs, but gains no speed from them.
 - The fork reports OpenCL 2.0 on Android to imitate the vendor driver. The
   module turns that off with `debug.mesa.rusticl.qcom.identity=false`.
-- a5xx needs three driver changes in `scripts/patch-opencl.py` to work at all:
-  it refused compute-only contexts (the platform showed up with no device), it
-  crashed on an unbound global buffer slot, and it had no global atomics (also
-  used by `printf`). Atomics go through a buffer window in SSBO slot 23 that
-  covers the 4 GiB region of the first global buffer.
+- a5xx compute comes from upstream Mesa's development branch (27.0), which is
+  newer than 26.3: `patches/opencl-a5xx-upstream.patch`. It brings compute-only
+  contexts (without them the platform showed up with no device), real global
+  atomics (also used by `printf`), global load/store and many a5xx fixes. It is
+  used by the OpenCL build only; Vulkan is built without it.
+- OpenCL programmed the memory bank layout (highest bank bit) with the value of
+  another chip (msm8996), which can corrupt images on the 509. The series asks
+  the kernel for it, with a KGSL case added here. Turnip already did this.
+
+## Patches
+
+| File | Used by | What |
+|---|---|---|
+| `patches/mesa-26.3.4-fixes.patch` | both | NIR and SPIR-V fixes queued for 26.3.4 |
+| `patches/opencl-a5xx-upstream.patch` | OpenCL | upstream a5xx work not in 26.3 |
+
+## Installing
+
+Flash the `KSU` zip in KernelSU and reboot. KernelSU 3.0 and newer need a
+metamodule (for example `meta-overlayfs`) or the driver is not applied.
 
 ## Checking a phone
 
     su -c sh /data/adb/modules/opencl_a509_whyred/test.sh
 
 runs `test/cltest.c` one case per process and saves the results to
-`Download/opencl_test.txt`.
+`Download/opencl_test.txt`. It says `NOT APPLIED` if the stock driver is still in
+place. Run it on the first boot after flashing: trial mode is one boot.

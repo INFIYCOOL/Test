@@ -10,6 +10,7 @@ on:
       - scripts/cross.sh
       - scripts/build-vulkan.sh
       - scripts/package-vulkan.py
+      - patches/mesa-26.3.4-fixes.patch
       - ksu/vulkan/**
   workflow_dispatch:
 permissions:
@@ -49,7 +50,13 @@ jobs:
           (cd dist && sha256sum *.zip | tee SHA256SUMS)
           gh release create "vulkan-$GITHUB_RUN_NUMBER" dist/* --target "$GITHUB_SHA" \
             --title "Turnip 26.3.3 for Adreno 509 (build $GITHUB_RUN_NUMBER)" \
-            --notes "Vulkan driver for whyred and tulip: one zip for the Lemon emulator, one KernelSU module (trial mode)."
+            --notes "$(cat <<'NOTES'
+          Vulkan driver for Redmi Note 5 Pro (whyred) and Note 6 Pro (tulip). Not tested on a phone: keep the zip that already works for you.
+
+          `..._Lemon_...zip`: add it as a custom driver in the Lemon emulator.
+          `..._KSU_trial_...zip`: flash in KernelSU and reboot (3.0+ also needs a metamodule such as meta-overlayfs). It stays on for one boot; turn it on again to keep it.
+          NOTES
+          )"
       - name: Log
         if: always()
         env:

@@ -14,6 +14,7 @@ on:
       - scripts/fetch-termux.py
       - scripts/llvm-config.py
       - scripts/patch-opencl.py
+      - patches/**
       - scripts/package-opencl.py
       - scripts/hosttools/**
       - ksu/opencl/**
@@ -72,7 +73,17 @@ jobs:
           (cd dist && sha256sum *.zip | tee SHA256SUMS)
           gh release create "opencl-$GITHUB_RUN_NUMBER" dist/* --target "$GITHUB_SHA" \
             --title "OpenCL (rusticl 26.3.3) for Adreno 509 (build $GITHUB_RUN_NUMBER)" \
-            --notes "KernelSU module for whyred and tulip, trial mode. Untested builds: try it before relying on it."
+            --notes "$(cat <<'NOTES'
+          KernelSU module for Redmi Note 5 Pro (whyred) and Note 6 Pro (tulip). Not tested on a phone.
+
+          Install: flash the zip in KernelSU and reboot. KernelSU 3.0+ also needs a metamodule such as meta-overlayfs.
+
+          Check (in Termux, on the first boot after flashing): `su -c sh /data/adb/modules/opencl_a509_whyred/test.sh`
+          Results are saved to Download/opencl_test.txt.
+
+          Trial mode: the module stays on for one boot. Turn it on again to keep it.
+          NOTES
+          )"
       - name: Log
         if: always()
         env:

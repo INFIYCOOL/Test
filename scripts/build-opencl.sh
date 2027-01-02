@@ -31,7 +31,10 @@ export PATH="$here/hosttools:$PATH"
 
 bash "$here/build-extras.sh" "$ndk" "$termux/usr/lib" "$out/extras"
 
-(cd "$src" && python3 "$here/patch-opencl.py")
+# fixes queued for Mesa 26.3.4, upstream Mesa's newer a5xx work, then our own changes
+(cd "$src" && git apply --whitespace=nowarn "$here/../patches/mesa-26.3.4-fixes.patch" \
+  "$here/../patches/opencl-a5xx-upstream.patch" &&
+  python3 "$here/patch-opencl.py")
 
 meson setup "$out/build" "$src" --cross-file "$out/cross.ini" --cross-file "$out/cross-cl.ini" \
   -Dbuildtype=release -Dplatforms=android -Dplatform-sdk-version=34 \

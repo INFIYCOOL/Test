@@ -1,0 +1,292 @@
+From 0cea61d902f664f8240eba580a2a44c7f019e1d7 Mon Sep 17 00:00:00 2001
+From: dneto <dneto@google.com>
+Date: Wed, 16 Dec 2026 18:01:32 -0500
+Subject: [PATCH] nir: handle object indices up to UINT_MAX when serializing
+
+Modify serialization and deseiralization of object source index values:
+  below 1<<20:
+     store it directly in the 20-bit 'object_idx' header field.
+  1<<20 and above:
+     set header flag 'objct_idx_is_separate' to 1, and
+     store the index in the next 32-bit word.
+
+This consumes one of the padding bits in the src header.
+
+This is backward compatible with existing valid serialized blobs.
+
+Add a unit test to exercise serialization/deserialization.
+
+I used an LLM to help writ the unit test.
+
+Assisted-by: LLM
+Closes: https://gitlab.freedesktop.org/mesa/mesa/-/work_items/17308
+Fixes: 71699e59a3a ("nir/serialize: Drop legacy NIR")
+Reviewed-by: Georg Lehmann <dadschoorse@gmail.com>
+Part-of: <https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/47568>
+(cherry picked from commit 00db82fb0ac59c4560868878feb1a81c6742af57)
+---
+ src/compiler/nir/nir_serialize.c | 24 +++++++++++++++++-------
+ 1 file changed, 17 insertions(+), 7 deletions(-)
+
+diff --git a/src/compiler/nir/nir_serialize.c b/src/compiler/nir/nir_serialize.c
+index 2d8ef6c..7506844 100644
+--- a/src/compiler/nir/nir_serialize.c
++++ b/src/compiler/nir/nir_serialize.c
+@@ -29,7 +29,6 @@
+ #include "nir_xfb_info.h"
+ 
+ #define NIR_SERIALIZE_FUNC_HAS_IMPL ((void *)(intptr_t)1)
+-#define MAX_OBJECT_IDS              (1 << 20)
+ 
+ typedef struct {
+    size_t blob_offset;
+@@ -99,7 +98,7 @@ static void
+ write_add_object(write_ctx *ctx, const void *obj)
+ {
+    uint32_t index = ctx->next_idx++;
+-   assert(index != MAX_OBJECT_IDS);
++   assert(index != UINT32_MAX);
+    _mesa_hash_table_insert(&ctx->remap_table, obj, (void *)(uintptr_t)index);
+ }
+ 
+@@ -443,7 +442,8 @@ read_var_list(read_ctx *ctx, struct exec_list *dst)
+ union packed_src {
+    uint32_t u32;
+    struct {
+-      unsigned _pad : 2; /* <-- Header */
++      unsigned _pad : 1; /* <-- Header */
++      unsigned object_idx_is_separate : 1;
+       unsigned object_idx : 20;
+       unsigned _footer : 10; /* <-- Footer */
+    } any;
+@@ -465,8 +465,17 @@ union packed_src {
+ static void
+ write_src_full(write_ctx *ctx, const nir_src *src, union packed_src header)
+ {
+-   header.any.object_idx = write_lookup_object(ctx, src->ssa);
+-   blob_write_uint32(ctx->blob, header.u32);
++   uint32_t index = write_lookup_object(ctx, src->ssa);
++   if (index < (1u << 20)) {
++      header.any.object_idx_is_separate = 0;
++      header.any.object_idx = index;
++      blob_write_uint32(ctx->blob, header.u32);
++   } else {
++      header.any.object_idx_is_separate = 1;
++      header.any.object_idx = 0;
++      blob_write_uint32(ctx->blob, header.u32);
++      blob_write_uint32(ctx->blob, index);
++   }
+ }
+ 
+ static void
+@@ -482,8 +491,9 @@ read_src(read_ctx *ctx, nir_src *src)
+    STATIC_ASSERT(sizeof(union packed_src) == 4);
+    union packed_src header;
+    header.u32 = blob_read_uint32(ctx->blob);
+-
+-   src->ssa = read_lookup_object(ctx, header.any.object_idx);
++   uint32_t index = header.any.object_idx_is_separate ?
++      blob_read_uint32(ctx->blob) : header.any.object_idx;
++   src->ssa = read_lookup_object(ctx, index);
+    return header;
+ }
+ 
+-- 
+2.43.0
+
+From 33a4b396468677e3849f88dcab67c9bcc7bfe71c Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Daniel=20Sch=C3=BCrmann?= <daniel@schuermann.dev>
+Date: Thu, 17 Dec 2026 16:30:08 +0100
+Subject: [PATCH] spirv: Preserve selection breaks across early merges
+
+A branch to the selection merge can skip the early merge block.
+When we later visit the natural exit from that block, we clear
+needs_nloop and lose the break, so the skipped code runs anyway.
+
+Keep the wrapper loop if any exit from the selection needs it.
+
+Fixes: aeec9071b50 ("spirv: Rework structured control flow handling")
+Generated-by: LLM
+Part-of: <https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/47570>
+(cherry picked from commit c53e5fee410c65e788498dd8190f00c47b2412ee)
+---
+ src/compiler/spirv/vtn_structured_cfg.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/compiler/spirv/vtn_structured_cfg.c b/src/compiler/spirv/vtn_structured_cfg.c
+index 9c33567..3d9221f 100644
+--- a/src/compiler/spirv/vtn_structured_cfg.c
++++ b/src/compiler/spirv/vtn_structured_cfg.c
+@@ -916,7 +916,7 @@ branch_type_for_successor(struct vtn_builder *b, struct vtn_block *block,
+             pos + 1 == inner->end_pos ||
+             (!has_early_merge && (pos + 1 == second_pos));
+ 
+-         inner->needs_nloop = !natural_exit_from_if;
++         inner->needs_nloop |= !natural_exit_from_if;
+          return vtn_branch_type_if_break;
+       }
+    }
+-- 
+2.43.0
+
+From d650fb95b54ce7a61c058f7f1af70db2f12965ce Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Daniel=20Sch=C3=BCrmann?= <daniel@schuermann.dev>
+Date: Thu, 17 Dec 2026 17:14:56 +0100
+Subject: [PATCH] spirv: Propagate continues through nested wrapper loops
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+A continue inside nested switch cases can cross multiple NIR wrapper
+loops. We set the break flags for the intervening loops, but only
+checked them when propagating a break. This let code after the inner
+switch run before the continue took effect.
+
+Check the parent wrapper loop’s break flag when propagating a continue
+until we reach the target SPIR-V loop.
+
+Fixes: aeec9071b50 ("spirv: Rework structured control flow handling")
+Generated-by: LLM
+Part-of: <https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/47570>
+(cherry picked from commit 9232a22c366f483f35239a3284b7daaa4e63b2d6)
+---
+ src/compiler/spirv/vtn_structured_cfg.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/src/compiler/spirv/vtn_structured_cfg.c b/src/compiler/spirv/vtn_structured_cfg.c
+index 3d9221f..91b6dac 100644
+--- a/src/compiler/spirv/vtn_structured_cfg.c
++++ b/src/compiler/spirv/vtn_structured_cfg.c
+@@ -1512,7 +1512,9 @@ vtn_emit_control_flow_propagation(struct vtn_builder *b,
+       nir_pop_if(&b->nb, NULL);
+    }
+ 
+-   if (top->needs_break_propagation) {
++   /* A continue must break out of each intervening wrapper loop. */
++   if (top->needs_break_propagation ||
++       (top->needs_continue_propagation && parent_with_nloop != top->innermost_loop)) {
+       vtn_assert(parent_with_nloop->break_var);
+       nir_break_if(&b->nb, nir_load_var(&b->nb, parent_with_nloop->break_var));
+    }
+-- 
+2.43.0
+
+From 232007e73a2053bf4c51ad1fd1ed849d012e7f66 Mon Sep 17 00:00:00 2001
+From: Christian Gmeiner <cgmeiner@igalia.com>
+Date: Sat, 5 Dec 2026 19:34:23 +0100
+Subject: [PATCH] nir: Fix endless loop when both local ID lowerings are
+ enabled
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+nir_lower_workgroup_size(..) calls nir_lower_compute_system_values(..)
+with lower_cs_local_id_to_index enabled. If lower_cs_local_index_to_id
+is also enabled in the compiler options, both lowerings undo each other,
+resulting in an endless loop. Do not lower the local invocation index
+when lower_cs_local_id_to_index is enabled.
+
+No driver currently enables both options.
+
+Fixes: 2ecb7a9e184 ("nir: Add pass to lower workgroup size")
+Signed-off-by: Christian Gmeiner <cgmeiner@igalia.com>
+Reviewed-by: Timur Kristóf <timur.kristof@gmail.com>
+Part-of: <https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/47693>
+(cherry picked from commit d1968c6c4e599c1950344ba55b134e2212747700)
+---
+ src/compiler/nir/nir_lower_system_values.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/src/compiler/nir/nir_lower_system_values.c b/src/compiler/nir/nir_lower_system_values.c
+index 6dbc0ac..b080202 100644
+--- a/src/compiler/nir/nir_lower_system_values.c
++++ b/src/compiler/nir/nir_lower_system_values.c
+@@ -648,6 +648,10 @@ lower_compute_system_value_instr(nir_builder *b,
+       return NULL;
+ 
+    case nir_intrinsic_load_local_invocation_index:
++      /* The caller wants the id from the index, so the index stays. */
++      if (options && options->lower_cs_local_id_to_index)
++         return NULL;
++
+       /* If lower_cs_local_index_to_id is true, then we replace
+        * local_invocation_index with a formula based on local_invocation_id.
+        */
+-- 
+2.43.0
+
+From a4cab94fab496fa026909f19890257961f7a38ef Mon Sep 17 00:00:00 2001
+From: Christian Gmeiner <cgmeiner@igalia.com>
+Date: Sat, 5 Dec 2026 19:35:22 +0100
+Subject: [PATCH] nir: Lower global invocation ID in
+ nir_lower_workgroup_size(..)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+When has_cs_global_id is set, the global invocation ID is kept as
+a hardware value. nir_lower_workgroup_size(..) expects it to be lowered
+and hits an UNREACHABLE. The hardware value would also be wrong after
+the pass, because the hardware counts the smaller real workgroups.
+
+Lower it to a value computed from the workgroup ID and local
+invocation ID.
+
+Fixes: 2ecb7a9e184 ("nir: Add pass to lower workgroup size")
+Signed-off-by: Christian Gmeiner <cgmeiner@igalia.com>
+Reviewed-by: Timur Kristóf <timur.kristof@gmail.com>
+Part-of: <https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/47693>
+(cherry picked from commit ae241328cebcd10792b973b6045615d3b517c1e1)
+---
+ src/compiler/nir/nir.h                      | 1 +
+ src/compiler/nir/nir_lower_system_values.c  | 3 ++-
+ src/compiler/nir/nir_lower_workgroup_size.c | 4 ++++
+ 3 files changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/src/compiler/nir/nir.h b/src/compiler/nir/nir.h
+index 5a908de..40404c8 100644
+--- a/src/compiler/nir/nir.h
++++ b/src/compiler/nir/nir.h
+@@ -6347,6 +6347,7 @@ typedef struct nir_lower_compute_system_values_options {
+    bool lower_local_invocation_index : 1;
+    bool lower_cs_local_id_to_index : 1;
+    bool lower_workgroup_id_to_index : 1;
++   bool lower_global_invocation_id : 1;
+    bool global_id_is_32bit : 1;
+    /* At shader execution time, check if WorkGroupId should be 1D
+     * and compute it quickly. Fall back to slow computation if not.
+diff --git a/src/compiler/nir/nir_lower_system_values.c b/src/compiler/nir/nir_lower_system_values.c
+index b080202..b31f74a 100644
+--- a/src/compiler/nir/nir_lower_system_values.c
++++ b/src/compiler/nir/nir_lower_system_values.c
+@@ -703,7 +703,8 @@ lower_compute_system_value_instr(nir_builder *b,
+       }
+ 
+    case nir_intrinsic_load_global_invocation_id: {
+-      if (!b->shader->options->has_cs_global_id) {
++      if (!b->shader->options->has_cs_global_id ||
++          (options && options->lower_global_invocation_id)) {
+          nir_def *group_size = nir_load_workgroup_size(b);
+          nir_def *group_id = nir_load_workgroup_id(b);
+          nir_def *base_group_id = nir_load_base_workgroup_id(b, bit_size);
+diff --git a/src/compiler/nir/nir_lower_workgroup_size.c b/src/compiler/nir/nir_lower_workgroup_size.c
+index 60586b1..18576a4 100644
+--- a/src/compiler/nir/nir_lower_workgroup_size.c
++++ b/src/compiler/nir/nir_lower_workgroup_size.c
+@@ -1095,9 +1095,13 @@ nir_lower_workgroup_size(nir_shader *shader, const uint32_t target_wg_size)
+     *
+     * If the caller really needs 3D invocation ID, it will need to lower it
+     * back later.
++    *
++    * A global invocation ID of the hardware counts the real workgroups,
++    * so compute it from the workgroup ID and the local invocation ID.
+     */
+    nir_lower_compute_system_values_options nlcsv_options = {
+       .lower_cs_local_id_to_index = true,
++      .lower_global_invocation_id = true,
+    };
+    bool progress = nir_lower_compute_system_values(shader, &nlcsv_options);
+ 
+-- 
+2.43.0
+
